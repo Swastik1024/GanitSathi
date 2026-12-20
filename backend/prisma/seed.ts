@@ -283,6 +283,49 @@ async function main(): Promise<void> {
     });
   }
 
+  // Optional local-dev owner account from gitignored .env (never hardcoded in source)
+  const ownerEmail = process.env.SEED_OWNER_EMAIL?.trim().toLowerCase();
+  const ownerPassword = process.env.SEED_OWNER_PASSWORD?.trim();
+  const ownerRoleRaw = process.env.SEED_OWNER_ROLE?.trim().toUpperCase();
+  if (ownerEmail && ownerPassword && !ownerPassword.startsWith("CHANGE_ME")) {
+    const ownerRole =
+      ownerRoleRaw === UserRole.FACULTY
+        ? UserRole.FACULTY
+        : ownerRoleRaw === UserRole.SUPER_ADMIN
+          ? UserRole.SUPER_ADMIN
+          : UserRole.INSTITUTION_ADMIN;
+    const ownerHash = await hashPassword(ownerPassword);
+    const ownerUser = await prisma.user.upsert({
+      where: { email: ownerEmail },
+      update: {
+        passwordHash: ownerHash,
+        status: RecordStatus.ACTIVE,
+      },
+      create: {
+        name: "Pilot School Owner",
+        email: ownerEmail,
+        passwordHash: ownerHash,
+        status: RecordStatus.ACTIVE,
+      },
+    });
+    await prisma.institutionMembership.upsert({
+      where: {
+        institutionId_userId: {
+          institutionId: institution.id,
+          userId: ownerUser.id,
+        },
+      },
+      update: { role: ownerRole, status: RecordStatus.ACTIVE },
+      create: {
+        institutionId: institution.id,
+        userId: ownerUser.id,
+        role: ownerRole,
+        status: RecordStatus.ACTIVE,
+      },
+    });
+    console.log(`[SEED] Configured owner account ${ownerEmail} (${ownerRole})`);
+  }
+
   // 5. Five Sample Student Profiles & Enrollments (VARCHAR preserving leading zeroes "001"–"005")
   const sampleStudents = [
     { roll: "001", name: "Aarav Kulkarni", code: "PILOT-10A-001" },
