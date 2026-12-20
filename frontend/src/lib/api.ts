@@ -38,6 +38,16 @@ export interface ClassSectionItem {
   studentCount: number;
 }
 
+export interface ClassStudentItem {
+  enrollmentId: string;
+  studentId: string;
+  studentName: string;
+  internalStudentCode: string | null;
+  rollNumber: string; // VARCHAR string preserving leading zeroes
+  omrCode: string; // VARCHAR string preserving leading zeroes
+  status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
+}
+
 export interface ExamQuestionInput {
   questionText: string;
   optionA: string;

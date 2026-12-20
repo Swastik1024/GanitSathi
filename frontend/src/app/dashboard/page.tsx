@@ -16,6 +16,7 @@ import {
   GraduationCap,
   CheckCircle2,
   X,
+  BarChart3,
 } from "lucide-react";
 import {
   apiFetch,
@@ -30,6 +31,7 @@ const NAV_ITEMS = [
   { id: "classes", label: "Classes", icon: BookOpen, active: false },
   { id: "students", label: "Students", icon: Users, active: false },
   { id: "exams", label: "Exams", icon: FileCheck2, active: false },
+  { id: "results", label: "Results", icon: BarChart3, active: false },
   { id: "settings", label: "Settings", icon: Settings, active: false },
 ] as const;
 
@@ -159,8 +161,14 @@ export default function DashboardPage() {
                   key={item.id}
                   type="button"
                   onClick={() => {
-                    if (item.id === "exams") {
+                    if (item.id === "classes") {
+                      router.push("/dashboard/classes");
+                    } else if (item.id === "students") {
+                      router.push("/dashboard/students");
+                    } else if (item.id === "exams") {
                       router.push("/faculty/exams");
+                    } else if (item.id === "results") {
+                      router.push("/faculty/results");
                     } else if (!item.active) {
                       setNotice(`${item.label} view will be enabled in the next step.`);
                     }
