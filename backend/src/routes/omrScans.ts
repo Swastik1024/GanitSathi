@@ -2,7 +2,8 @@ import crypto from "node:crypto";
 import { AnswerState, Prisma, RecordStatus, ScanStatus, UserRole } from "@prisma/client";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { computeScoreFromAnswers, processOmrScanJob } from "../lib/omrClient.js";
+import { computeScoreFromAnswers } from "../lib/omrClient.js";
+import { enqueueOmrScanJob } from "../lib/omrQueue.js";
 import { prisma } from "../lib/prisma.js";
 import {
   createSignedOverlayPath,
@@ -135,12 +136,10 @@ export async function omrScanRoutes(app: FastifyInstance): Promise<void> {
         },
       });
 
-      // Kick off asynchronous processing so status transitions QUEUED -> PROCESSING -> ...
-      setImmediate(() => {
-        void processOmrScanJob(scan.id);
-      });
+      // Kick off asynchronous processing (BullMQ + Redis if configured, else in-process)
+      const queueMode = await enqueueOmrScanJob(scan.id);
 
-      return reply.code(202).send({ scan });
+      return reply.code(202).send({ scan, queueMode });
     },
   );
 

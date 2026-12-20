@@ -19,6 +19,7 @@ const envSchema = z.object({
   QR_HMAC_SECRET: z.string().optional(),
   OMR_SERVICE_URL: z.string().url().default("http://localhost:8000"),
   UPLOAD_DIR: z.string().min(1).default("./uploads"),
+  REDIS_URL: z.string().url().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

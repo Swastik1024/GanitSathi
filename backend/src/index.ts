@@ -1,12 +1,15 @@
 import { env } from "./config/env.js";
+import { closeOmrQueue, startOmrWorker } from "./lib/omrQueue.js";
 import { prisma } from "./lib/prisma.js";
 import { buildServer } from "./server.js";
 
 async function start(): Promise<void> {
   const app = await buildServer();
+  startOmrWorker();
 
   const shutdown = async (signal: string) => {
     app.log.info(`Received ${signal}, shutting down...`);
+    await closeOmrQueue();
     await app.close();
     await prisma.$disconnect();
     process.exit(0);
