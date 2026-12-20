@@ -15,6 +15,7 @@ venv/
 dist/
 build/
 out/
+*.tsbuildinfo
 
 # Uploads & generated PDFs (never commit student data)
 uploads/

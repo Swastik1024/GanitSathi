@@ -61,6 +61,7 @@ model Institution {
   studentProfiles StudentProfile[]
   examinations    Examination[]
   auditLogs       AuditLog[]
+  sessions        Session[]
 }
 
 model User {
@@ -74,6 +75,7 @@ model User {
 
   memberships InstitutionMembership[]
   auditLogs   AuditLog[]
+  sessions    Session[]
 }
 
 model InstitutionMembership {
@@ -242,4 +244,61 @@ model AuditLog {
 
   institution Institution @relation(fields: [institutionId], references: [id])
   user        User        @relation(fields: [userId], references: [id])
+}
+
+model Session {
+  id            String    @id @default(uuid()) @db.Uuid
+  tokenHash     String    @unique @db.VarChar(64) // SHA-256 hex digest of opaque HttpOnly cookie token
+  userId        String    @db.Uuid
+  institutionId String    @db.Uuid
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  createdAt     DateTime  @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([institutionId])
+  @@index([expiresAt])
+}
+
+// Shared Maharashtra State Board curriculum reference tables (not tenant-owned)
+model Subject {
+  id          String       @id @default(uuid()) @db.Uuid
+  code        String       @unique
+  name        String
+  board       String       @default("Maharashtra State Board")
+  description String?
+  status      RecordStatus @default(ACTIVE)
+  createdAt   DateTime     @default(now())
+
+  chapters Chapter[]
+}
+
+model Chapter {
+  id             String       @id @default(uuid()) @db.Uuid
+  subjectId      String       @db.Uuid
+  standardNumber Int
+  part           String       @default("CORE") // e.g. "CORE", "Algebra", "Geometry", "Maths 1 — Algebra", "Maths 2 — Geometry"
+  chapterNumber  Int
+  name           String
+  status         RecordStatus @default(ACTIVE)
+
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topics  Topic[]
+
+  @@unique([subjectId, standardNumber, part, chapterNumber])
+  @@index([standardNumber])
+}
+
+model Topic {
+  id          String @id @default(uuid()) @db.Uuid
+  chapterId   String @db.Uuid
+  topicNumber Int
+  title       String
+
+  chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@unique([chapterId, topicNumber])
 }
