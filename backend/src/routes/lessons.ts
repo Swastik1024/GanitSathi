@@ -78,10 +78,57 @@ export async function lessonRoutes(app: FastifyInstance): Promise<void> {
         part: true,
         chapterNumber: true,
         name: true,
+        topics: {
+          orderBy: { topicNumber: "asc" },
+          select: {
+            id: true,
+            topicNumber: true,
+            title: true,
+          },
+        },
       },
     });
 
     return reply.code(200).send({ chapters });
+  });
+
+  // GET /curriculum/topics — Lists Maharashtra State Board syllabus topics by standard or chapter
+  app.get("/curriculum/topics", { preHandler: staffGuard }, async (request, reply) => {
+    const parsedQuery = listLessonsQuerySchema.safeParse(request.query ?? {});
+    if (!parsedQuery.success) {
+      return reply.code(400).send({ error: "Invalid topic filter parameters" });
+    }
+
+    const topics = await prisma.topic.findMany({
+      where: {
+        ...(parsedQuery.data.chapterId ? { chapterId: parsedQuery.data.chapterId } : {}),
+        ...(parsedQuery.data.standardNumber
+          ? { chapter: { standardNumber: parsedQuery.data.standardNumber, status: RecordStatus.ACTIVE } }
+          : { chapter: { status: RecordStatus.ACTIVE } }),
+      },
+      orderBy: [
+        { chapter: { standardNumber: "asc" } },
+        { chapter: { part: "asc" } },
+        { chapter: { chapterNumber: "asc" } },
+        { topicNumber: "asc" },
+      ],
+      select: {
+        id: true,
+        topicNumber: true,
+        title: true,
+        chapter: {
+          select: {
+            id: true,
+            standardNumber: true,
+            part: true,
+            chapterNumber: true,
+            name: true,
+          },
+        },
+      },
+    });
+
+    return reply.code(200).send({ topics });
   });
 
   // GET /lessons — Tenant-scoped English Maths lessons library

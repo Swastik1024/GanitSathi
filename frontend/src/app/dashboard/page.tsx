@@ -17,6 +17,8 @@ import {
   CheckCircle2,
   X,
   BarChart3,
+  PlaySquare,
+  ScanLine,
 } from "lucide-react";
 import {
   apiFetch,
@@ -30,9 +32,11 @@ const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, active: true },
   { id: "classes", label: "Classes", icon: BookOpen, active: false },
   { id: "students", label: "Students", icon: Users, active: false },
-  { id: "exams", label: "Exams", icon: FileCheck2, active: false },
-  { id: "results", label: "Results", icon: BarChart3, active: false },
-  { id: "settings", label: "Settings", icon: Settings, active: false },
+  { id: "lessons", label: "Maths Lessons", icon: PlaySquare, active: false },
+  { id: "exams", label: "Exams & OMR", icon: FileCheck2, active: false },
+  { id: "omr-review", label: "Manual Review", icon: ScanLine, active: false },
+  { id: "results", label: "Results & Analytics", icon: BarChart3, active: false },
+  { id: "settings", label: "Settings & Audit", icon: Settings, active: false },
 ] as const;
 
 export default function DashboardPage() {
@@ -165,12 +169,16 @@ export default function DashboardPage() {
                       router.push("/dashboard/classes");
                     } else if (item.id === "students") {
                       router.push("/dashboard/students");
+                    } else if (item.id === "lessons") {
+                      router.push("/faculty/lessons");
                     } else if (item.id === "exams") {
                       router.push("/faculty/exams");
+                    } else if (item.id === "omr-review") {
+                      router.push("/faculty/omr-review");
                     } else if (item.id === "results") {
                       router.push("/faculty/results");
-                    } else if (!item.active) {
-                      setNotice(`${item.label} view will be enabled in the next step.`);
+                    } else if (item.id === "settings") {
+                      router.push("/dashboard/settings");
                     }
                   }}
                   className={`w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${

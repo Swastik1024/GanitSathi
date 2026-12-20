@@ -173,12 +173,34 @@ export interface ExamAnalyticsResponse {
   }>;
 }
 
+export interface CurriculumTopic {
+  id: string;
+  topicNumber: number;
+  title: string;
+}
+
 export interface CurriculumChapter {
   id: string;
   standardNumber: number;
   part: string;
   chapterNumber: number;
   name: string;
+  topics?: CurriculumTopic[];
+}
+
+export interface AuditLogItem {
+  id: string;
+  action: string;
+  entityType: string;
+  entityId: string;
+  reason: string | null;
+  details: Record<string, unknown> | null;
+  createdAt: string;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+  } | null;
 }
 
 export interface LessonItem {

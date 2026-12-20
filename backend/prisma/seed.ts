@@ -389,9 +389,47 @@ async function main(): Promise<void> {
     },
   });
 
+  const CHAPTER_TOPICS: Record<string, string[]> = {
+    "Numbers & Place Value": ["Reading & Writing Numbers", "Place Value & Expanded Form", "Comparing & Ordering Numbers", "Rounding Off Numbers"],
+    "Basic Operations": ["Addition & Word Problems", "Subtraction with Borrowing", "Multiplication Tables & Methods", "Division & Remainder Check"],
+    "Fractions & Decimals": ["Proper, Improper & Mixed Fractions", "Equivalent Fractions", "Decimal Place Value", "Adding & Subtracting Decimals"],
+    "Measurement & Time": ["Length, Mass & Capacity Units", "Unit Conversions", "Reading Clocks & Calendars", "Elapsed Time Problems"],
+    "Basic Geometry": ["Points, Lines & Rays", "Angles & Types of Angles", "Triangles & Quadrilaterals", "Perimeter & Area Basics"],
+    "Data Handling": ["Tally Marks & Frequency Tables", "Reading Pictographs", "Bar Graphs", "Interpreting Real-Life Data"],
+    "Number System": ["Integers on the Number Line", "Operations on Rational Numbers", "HCF & LCM Applications", "Indices & Laws of Exponents"],
+    "Commercial Math": ["Ratio & Unitary Method", "Percentage Conversions", "Profit, Loss & Discount", "Simple & Compound Interest"],
+    "Algebra": ["Algebraic Expressions & Terms", "Expansion Formulas & Identities", "Factorisation of Expressions", "Solving Linear Equations"],
+    "Geometry & Constructions": ["Angle Pairs & Parallel Lines", "Congruence of Triangles", "Perpendicular & Angle Bisectors", "Quadrilateral Properties"],
+    "Mensuration & Statistics": ["Area of Polygons & Circles", "Surface Area & Volume of Cuboids", "Mean, Median & Mode", "Subdivided Bar Graphs"],
+    "Sets": ["Listing & Rule Method", "Types of Sets & Subsets", "Venn Diagrams", "Union, Intersection & Word Problems"],
+    "Real Numbers": ["Rational & Irrational Numbers", "Surds & Simplification", "Operations on Like Surds", "Absolute Value"],
+    "Polynomials": ["Degree & Standard Form", "Operations on Polynomials", "Synthetic Division", "Remainder & Factor Theorem"],
+    "Ratio & Proportion": ["Properties of Equal Ratios", "Continued Proportion", "k-Method Applications", "Word Problems on Ratios"],
+    "Linear Equations in Two Variables": ["Elimination Method", "Substitution & Graphical Method", "Cramer's Rule (Determinants)", "Word Problems & Reducible Equations"],
+    "Financial Planning": ["Savings & Investments", "GST & Tax Invoice Basics", "Income Tax Slabs & Rebates", "Shares, Mutual Funds & SIP"],
+    "Statistics": ["Grouped Frequency Distribution", "Mean (Direct, Assumed & Step Deviation)", "Median & Mode of Grouped Data", "Histograms, Frequency Polygons & Pie Diagrams"],
+    "Basic Concepts": ["Coordinates & Distance on a Number Line", "Betweenness & Segment Addition", "Conditional Statements & Proofs"],
+    "Parallel Lines": ["Transversal & Angle Pairs", "Interior, Alternate & Corresponding Angles", "Tests for Parallel Lines"],
+    "Triangles": ["Remote Interior Angle Theorem", "Congruence Tests (SSS, SAS, ASA, RHS)", "Isosceles Triangle & Midpoint Theorem"],
+    "Constructions": ["Constructing Triangles Given Perimeter", "Constructing Tangents to a Circle", "Dividing a Line Segment in a Ratio"],
+    "Quadrilaterals": ["Properties of Parallelogram", "Rectangle, Rhombus & Square Tests", "Trapezium & Midpoint Applications"],
+    "Circle": ["Chords & Arcs Properties", "Inscribed Angle Theorem", "Cyclic Quadrilaterals", "Tangent-Secant Theorem"],
+    "Co-ordinate Geometry": ["Distance Formula", "Section & Midpoint Formula", "Centroid Formula & Slope of a Line"],
+    "Trigonometry": ["Trigonometric Ratios (sin, cos, tan)", "Standard Angle Values (0° to 90°)", "Trigonometric Identities", "Heights & Distances (Angle of Elevation)"],
+    "Surface Area & Volume": ["Cone & Frustum Formulas", "Sphere & Hemisphere", "Combined Solids Word Problems"],
+    "Quadratic Equations": ["Standard Form & Factorisation", "Completing the Square Method", "Quadratic Formula & Discriminant (Δ)", "Nature of Roots & Applications"],
+    "Arithmetic Progression": ["Identifying an A.P. (a & d)", "nth Term Formula (tₙ)", "Sum of First n Terms (Sₙ)", "Real-Life Applications of A.P."],
+    "Probability": ["Random Experiments & Sample Space", "Events & Favourable Outcomes", "Classical Probability Formula", "Coins, Dice & Cards Problems"],
+    "Similarity": ["Ratio of Areas of Two Triangles", "Basic Proportionality Theorem (BPT)", "Tests of Similarity (AA, SAS, SSS)", "Theorem of Areas of Similar Triangles"],
+    "Pythagoras Theorem": ["Pythagorean Triplets", "Proof & Converse of Pythagoras Theorem", "30°-60°-90° & 45°-45°-90° Theorems", "Apollonius Theorem & Applications"],
+    "Geometric Constructions": ["Constructing Similar Triangles", "Tangents Using Centre of Circle", "Tangents Without Using Centre"],
+    "Mensuration": ["Area of Sector & Segment", "Length of an Arc", "Volume & Surface Area of 3D Solids"],
+  };
+
   const chapters = buildMaharashtraMathsChapters();
+  let topicCount = 0;
   for (const ch of chapters) {
-    await prisma.chapter.upsert({
+    const savedChapter = await prisma.chapter.upsert({
       where: {
         subjectId_standardNumber_part_chapterNumber: {
           subjectId: subject.id,
@@ -413,9 +451,32 @@ async function main(): Promise<void> {
         status: RecordStatus.ACTIVE,
       },
     });
+
+    const topicsForChapter = CHAPTER_TOPICS[ch.name] ?? [
+      `Introduction to ${ch.name}`,
+      `Core Concepts & Formulas`,
+      `Worked Examples & Practice`,
+    ];
+    for (let tIdx = 0; tIdx < topicsForChapter.length; tIdx += 1) {
+      await prisma.topic.upsert({
+        where: {
+          chapterId_topicNumber: {
+            chapterId: savedChapter.id,
+            topicNumber: tIdx + 1,
+          },
+        },
+        update: { title: topicsForChapter[tIdx]! },
+        create: {
+          chapterId: savedChapter.id,
+          topicNumber: tIdx + 1,
+          title: topicsForChapter[tIdx]!,
+        },
+      });
+      topicCount += 1;
+    }
   }
 
-  // 7. Sample English Teacher-Verified Maths Lessons (Std 10)
+  // 7. Teacher-Verified English Maths Video Lessons (Real local HD MP4s in /videos/)
   const facultyUser = await prisma.user.findUnique({ where: { email: "faculty@pccoepilot.local" } });
   const linearEqChapter = await prisma.chapter.findFirst({
     where: { subjectId: subject.id, standardNumber: 10, name: "Linear Equations in Two Variables" },
@@ -423,38 +484,74 @@ async function main(): Promise<void> {
   const quadraticChapter = await prisma.chapter.findFirst({
     where: { subjectId: subject.id, standardNumber: 10, name: "Quadratic Equations" },
   });
+  const apChapter = await prisma.chapter.findFirst({
+    where: { subjectId: subject.id, standardNumber: 10, name: "Arithmetic Progression" },
+  });
   const pythagorasChapter = await prisma.chapter.findFirst({
     where: { subjectId: subject.id, standardNumber: 10, name: "Pythagoras Theorem" },
+  });
+  const std9SetsChapter = await prisma.chapter.findFirst({
+    where: { subjectId: subject.id, standardNumber: 9, name: "Sets" },
+  });
+  const std8AlgebraChapter = await prisma.chapter.findFirst({
+    where: { subjectId: subject.id, standardNumber: 8, name: "Algebra" },
   });
 
   if (facultyUser) {
     const lessonSeeds = [
       {
         title: "Solving Linear Equations by Elimination",
-        summary: "Step-by-step English walkthrough of simultaneous linear equations in two variables.",
+        summary: "Step-by-step English walkthrough of simultaneous linear equations in two variables (2x + y = 10, x - y = 2).",
         chapterId: linearEqChapter?.id ?? null,
         standardNumber: 10,
-        videoUrl: "https://example.org/ganitsathi/std10-linear-equations.mp4",
+        videoUrl: "/videos/std10-linear-equations.mp4",
         thumbnailUrl: "/images/lesson-1.png",
-        durationSeconds: 540,
+        durationSeconds: 44,
       },
       {
         title: "Quadratic Formula & Discriminant Basics",
-        summary: "Understanding roots of quadratic equations using the formula method (Maharashtra Board).",
+        summary: "Understanding roots of quadratic equations using Δ = b² - 4ac and the formula method (Maharashtra Board).",
         chapterId: quadraticChapter?.id ?? null,
         standardNumber: 10,
-        videoUrl: "https://example.org/ganitsathi/std10-quadratic-formula.mp4",
+        videoUrl: "/videos/std10-quadratic-formula.mp4",
         thumbnailUrl: "/images/lesson-2.png",
-        durationSeconds: 615,
+        durationSeconds: 48,
       },
       {
         title: "Pythagoras Theorem Proof & Applications",
-        summary: "Visual geometric proof and worked numerical examples for right-angled triangles.",
+        summary: "Visual right-angled triangle proof and worked ladder example for Pythagorean triplets.",
         chapterId: pythagorasChapter?.id ?? null,
         standardNumber: 10,
-        videoUrl: "https://example.org/ganitsathi/std10-pythagoras.mp4",
+        videoUrl: "/videos/std10-pythagoras.mp4",
         thumbnailUrl: "/images/lesson-3.png",
-        durationSeconds: 480,
+        durationSeconds: 38,
+      },
+      {
+        title: "Arithmetic Progression: nth Term & Formula",
+        summary: "Spotting first term (a) and common difference (d) and applying tₙ = a + (n-1)d to find any term.",
+        chapterId: apChapter?.id ?? null,
+        standardNumber: 10,
+        videoUrl: "/videos/std10-arithmetic-progression.mp4",
+        thumbnailUrl: "/images/lesson-1.png",
+        durationSeconds: 42,
+      },
+      {
+        title: "Sets, Subsets & Venn Diagrams",
+        summary: "Listing form, rule form, union (∪), and intersection (∩) explained visually with Venn diagrams.",
+        chapterId: std9SetsChapter?.id ?? null,
+        standardNumber: 9,
+        videoUrl: "/videos/std9-sets-venn.mp4",
+        thumbnailUrl: "/images/lesson-2.png",
+        durationSeconds: 42,
+      },
+      {
+        title: "Algebraic Identities & Expansion Formulas",
+        summary: "Geometric area proof of (a+b)², (a-b)², and (a+b)(a-b) plus mental arithmetic shortcuts like 102².",
+        chapterId: std8AlgebraChapter?.id ?? null,
+        standardNumber: 8,
+        videoUrl: "/videos/std8-algebraic-identities.mp4",
+        thumbnailUrl: "/images/lesson-3.png",
+        durationSeconds: 45,
       },
     ];
 
@@ -462,7 +559,21 @@ async function main(): Promise<void> {
       const existingLesson = await prisma.lesson.findFirst({
         where: { institutionId: institution.id, title: item.title },
       });
-      if (!existingLesson) {
+      if (existingLesson) {
+        await prisma.lesson.update({
+          where: { id: existingLesson.id },
+          data: {
+            summary: item.summary,
+            chapterId: item.chapterId,
+            standardNumber: item.standardNumber,
+            videoUrl: item.videoUrl,
+            thumbnailUrl: item.thumbnailUrl,
+            durationSeconds: item.durationSeconds,
+            isTeacherVerified: true,
+            status: RecordStatus.ACTIVE,
+          },
+        });
+      } else {
         await prisma.lesson.create({
           data: {
             institutionId: institution.id,
@@ -486,7 +597,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `Seed complete: institution=${institution.institutionCode}, academicYear=${academicYear.label}, class=Std ${classSection.standardNumber}-${classSection.division}, students=${sampleStudents.length}, chapters=${chapters.length}`,
+    `Seed complete: institution=${institution.institutionCode}, academicYear=${academicYear.label}, class=Std ${classSection.standardNumber}-${classSection.division}, students=${sampleStudents.length}, chapters=${chapters.length}, topics=${topicCount}`,
   );
 }
 
