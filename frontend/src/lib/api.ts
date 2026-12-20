@@ -116,6 +116,53 @@ export interface OmrScanDetail {
   classStudents: OmrClassStudent[];
 }
 
+export interface ExamAnalyticsResponse {
+  exam: {
+    id: string;
+    examCode: string;
+    name: string;
+    status: "DRAFT" | "FINALIZED" | "PUBLISHED" | "ARCHIVED";
+    totalQuestions: number;
+    totalMarks: number;
+    classSection: {
+      id: string;
+      standardNumber: number;
+      division: string;
+    };
+  };
+  summary: {
+    classAverage: number;
+    averagePercentage: number;
+    highestScore: number;
+    lowestScore: number;
+    evaluatedCount: number;
+    participationCount: number;
+    totalEnrolled: number;
+    manualReviewsCompleted: number;
+  };
+  scoreDistribution: Array<{ bucket: string; count: number }>;
+  questionStats: Array<{
+    questionNumber: number;
+    label: string;
+    correctCount: number;
+    incorrectCount: number;
+    blankCount: number;
+    accuracyPercent: number;
+  }>;
+  results: Array<{
+    resultId: string;
+    enrollmentId: string;
+    rollNumber: string;
+    studentName: string;
+    totalMarks: number;
+    percentage: number;
+    correctCount: number;
+    incorrectCount: number;
+    blankCount: number;
+    approvedAt: string | null;
+  }>;
+}
+
 export async function apiUploadFile<T>(path: string, file: File): Promise<T> {
   const form = new FormData();
   form.append("file", file);

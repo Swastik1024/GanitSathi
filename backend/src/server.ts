@@ -7,12 +7,14 @@ import Fastify, { type FastifyInstance } from "fastify";
 import { ZodError } from "zod";
 import { env } from "./config/env.js";
 import { MAX_SCAN_UPLOAD_BYTES } from "./lib/storage.js";
+import { auditLogRoutes } from "./routes/auditLogs.js";
 import { authRoutes } from "./routes/auth.js";
 import { classSectionRoutes } from "./routes/classSections.js";
 import { examRoutes } from "./routes/exams.js";
 import { healthRoutes } from "./routes/health.js";
 import { institutionRoutes } from "./routes/institution.js";
 import { omrScanRoutes } from "./routes/omrScans.js";
+import { resultRoutes } from "./routes/results.js";
 import { studentRoutes } from "./routes/students.js";
 
 export async function buildServer(): Promise<FastifyInstance> {
@@ -86,6 +88,8 @@ export async function buildServer(): Promise<FastifyInstance> {
   await app.register(studentRoutes);
   await app.register(examRoutes);
   await app.register(omrScanRoutes);
+  await app.register(resultRoutes);
+  await app.register(auditLogRoutes);
 
   return app;
 }
