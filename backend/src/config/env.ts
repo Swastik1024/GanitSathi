@@ -16,6 +16,7 @@ const envSchema = z.object({
   COOKIE_SECURE: booleanString,
   COOKIE_DOMAIN: z.string().optional(),
   CORS_ORIGIN: z.string().url().default("http://localhost:3000"),
+  QR_HMAC_SECRET: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -29,6 +30,17 @@ if (!parsed.success) {
 // Fail closed in production: cookies must always have the Secure flag.
 if (parsed.data.NODE_ENV === "production" && !parsed.data.COOKIE_SECURE) {
   console.error("COOKIE_SECURE must be true in production.");
+  process.exit(1);
+}
+
+// Fail closed in production: QR HMAC secret must be strong and non-placeholder.
+if (
+  parsed.data.NODE_ENV === "production" &&
+  (!parsed.data.QR_HMAC_SECRET ||
+    parsed.data.QR_HMAC_SECRET.length < 32 ||
+    parsed.data.QR_HMAC_SECRET.startsWith("CHANGE_ME"))
+) {
+  console.error("QR_HMAC_SECRET must be set (>= 32 chars) in production.");
   process.exit(1);
 }
 

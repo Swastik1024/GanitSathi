@@ -38,6 +38,69 @@ export interface ClassSectionItem {
   studentCount: number;
 }
 
+export interface ExamQuestionInput {
+  questionText: string;
+  optionA: string;
+  optionB: string;
+  optionC: string;
+  optionD: string;
+  correctOption: "A" | "B" | "C" | "D";
+  marks: number;
+}
+
+export interface ExamSummary {
+  id: string;
+  examCode: string;
+  name: string;
+  totalQuestions: number;
+  totalMarks: number;
+  status: "DRAFT" | "FINALIZED" | "PUBLISHED" | "ARCHIVED";
+  answerKeyLocked: boolean;
+  finalizedAt: string | null;
+  createdAt: string;
+  classSection: {
+    id: string;
+    standardNumber: number;
+    division: string;
+  };
+  questionCount?: number;
+  generatedSheetCount?: number;
+}
+
+export async function apiDownloadPdf(path: string, fallbackFilename: string): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: "GET",
+    credentials: "include",
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    let message = `Download failed with status ${response.status}`;
+    const contentType = response.headers.get("content-type") ?? "";
+    if (contentType.includes("application/json")) {
+      const data = (await response.json()) as Record<string, unknown>;
+      if (typeof data.error === "string") {
+        message = data.error;
+      }
+    }
+    throw new ApiError(message, response.status);
+  }
+
+  const blob = await response.blob();
+  const disposition = response.headers.get("content-disposition") ?? "";
+  const match = disposition.match(/filename="?([^"]+)"?/i);
+  const filename = match?.[1] ?? fallbackFilename;
+
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
+}
+
 export class ApiError extends Error {
   status: number;
   constructor(message: string, status: number) {

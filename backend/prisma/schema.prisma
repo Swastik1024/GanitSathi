@@ -58,10 +58,11 @@ model Institution {
   memberships     InstitutionMembership[]
   academicYears   AcademicYear[]
   classSections   ClassSection[]
-  studentProfiles StudentProfile[]
-  examinations    Examination[]
-  auditLogs       AuditLog[]
-  sessions        Session[]
+  studentProfiles   StudentProfile[]
+  examinations      Examination[]
+  omrSheetInstances OmrSheetInstance[]
+  auditLogs         AuditLog[]
+  sessions          Session[]
 }
 
 model User {
@@ -149,22 +150,45 @@ model StudentEnrollment {
 }
 
 model Examination {
-  id             String     @id @default(uuid()) @db.Uuid
-  institutionId  String     @db.Uuid
-  classSectionId String     @db.Uuid
-  examCode       String
-  name           String
-  totalQuestions Int
-  totalMarks     Float
-  status         ExamStatus @default(DRAFT)
-  createdBy      String     @db.Uuid
-  createdAt      DateTime   @default(now())
+  id              String     @id @default(uuid()) @db.Uuid
+  institutionId   String     @db.Uuid
+  classSectionId  String     @db.Uuid
+  examCode        String
+  name            String
+  totalQuestions  Int
+  totalMarks      Float
+  status          ExamStatus @default(DRAFT)
+  answerKeyLocked Boolean    @default(false) // Set true on finalize; prevents mutating ExamQuestion answer keys
+  finalizedBy     String?    @db.Uuid
+  finalizedAt     DateTime?
+  createdBy       String     @db.Uuid
+  createdAt       DateTime   @default(now())
 
-  institution  Institution         @relation(fields: [institutionId], references: [id])
-  classSection ClassSection        @relation(fields: [classSectionId], references: [id])
-  questions    ExamQuestion[]
-  omrScans     OmrScan[]
-  results      ExaminationResult[]
+  institution       Institution         @relation(fields: [institutionId], references: [id])
+  classSection      ClassSection        @relation(fields: [classSectionId], references: [id])
+  questions         ExamQuestion[]
+  omrSheetInstances OmrSheetInstance[]
+  omrScans          OmrScan[]
+  results           ExaminationResult[]
+}
+
+model OmrSheetInstance {
+  id              String   @id @default(uuid()) @db.Uuid
+  institutionId   String   @db.Uuid
+  examId          String   @db.Uuid
+  templateVersion String   @db.VarChar(20)
+  sheetSerial     String   @db.VarChar(40)
+  // Stores ONLY { exam_id, template_version, sheet_serial } signed with HMAC-SHA256 — NO PII
+  qrPayload       Json
+  qrSignature     String   @db.VarChar(64)
+  createdBy       String   @db.Uuid
+  createdAt       DateTime @default(now())
+
+  institution Institution @relation(fields: [institutionId], references: [id])
+  exam        Examination @relation(fields: [examId], references: [id])
+
+  @@unique([examId, sheetSerial])
+  @@index([institutionId])
 }
 
 model ExamQuestion {

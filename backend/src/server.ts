@@ -7,6 +7,7 @@ import { ZodError } from "zod";
 import { env } from "./config/env.js";
 import { authRoutes } from "./routes/auth.js";
 import { classSectionRoutes } from "./routes/classSections.js";
+import { examRoutes } from "./routes/exams.js";
 import { healthRoutes } from "./routes/health.js";
 import { institutionRoutes } from "./routes/institution.js";
 import { studentRoutes } from "./routes/students.js";
@@ -73,6 +74,7 @@ export async function buildServer(): Promise<FastifyInstance> {
   await app.register(institutionRoutes);
   await app.register(classSectionRoutes);
   await app.register(studentRoutes);
+  await app.register(examRoutes);
 
   return app;
 }

@@ -1,0 +1,2891 @@
+{
+  "template_version": "v1.0",
+  "description": "GanitSathi fixed A4 portrait OMR template v1.0. Shared single source of truth for PDF generation and OpenCV scanning.",
+  "print_instruction": "Print at 100% actual size — do not fit to page",
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "width_mm": 210,
+    "height_mm": 297,
+    "pt_per_mm": 2.8346459999999998,
+    "dpi_reference": 300,
+    "px_per_mm": 11.811024,
+    "width_px": 2480,
+    "height_px": 3508
+  },
+  "fiducial_markers": {
+    "top_left": {
+      "name": "top_left",
+      "x_mm": 7,
+      "y_mm": 7,
+      "size_mm": 10,
+      "center_x_mm": 12,
+      "center_y_mm": 12,
+      "center_x_px": 142,
+      "center_y_px": 142
+    },
+    "top_right": {
+      "name": "top_right",
+      "x_mm": 193,
+      "y_mm": 7,
+      "size_mm": 10,
+      "center_x_mm": 198,
+      "center_y_mm": 12,
+      "center_x_px": 2339,
+      "center_y_px": 142
+    },
+    "bottom_left": {
+      "name": "bottom_left",
+      "x_mm": 7,
+      "y_mm": 280,
+      "size_mm": 10,
+      "center_x_mm": 12,
+      "center_y_mm": 285,
+      "center_x_px": 142,
+      "center_y_px": 3366
+    },
+    "bottom_right": {
+      "name": "bottom_right",
+      "x_mm": 193,
+      "y_mm": 280,
+      "size_mm": 10,
+      "center_x_mm": 198,
+      "center_y_mm": 285,
+      "center_x_px": 2339,
+      "center_y_px": 3366
+    }
+  },
+  "header_region": {
+    "x_mm": 20,
+    "y_mm": 18,
+    "width_mm": 170,
+    "height_mm": 30
+  },
+  "roll_number_grid": {
+    "region": {
+      "x_mm": 22,
+      "y_mm": 52,
+      "width_mm": 52,
+      "height_mm": 68
+    },
+    "num_digits": 3,
+    "bubble_radius_mm": 1.9,
+    "inner_roi_radius_mm": 1.45,
+    "columns": [
+      {
+        "column_index": 0,
+        "label": "Hundreds",
+        "write_box": {
+          "x_mm": 30.5,
+          "y_mm": 59,
+          "width_mm": 7,
+          "height_mm": 7
+        },
+        "digits": [
+          {
+            "digit": "0",
+            "center_x_mm": 34,
+            "center_y_mm": 71.5,
+            "center_x_px": 402,
+            "center_y_px": 844,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "1",
+            "center_x_mm": 34,
+            "center_y_mm": 76.3,
+            "center_x_px": 402,
+            "center_y_px": 901,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "2",
+            "center_x_mm": 34,
+            "center_y_mm": 81.1,
+            "center_x_px": 402,
+            "center_y_px": 958,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "3",
+            "center_x_mm": 34,
+            "center_y_mm": 85.9,
+            "center_x_px": 402,
+            "center_y_px": 1015,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "4",
+            "center_x_mm": 34,
+            "center_y_mm": 90.7,
+            "center_x_px": 402,
+            "center_y_px": 1071,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "5",
+            "center_x_mm": 34,
+            "center_y_mm": 95.5,
+            "center_x_px": 402,
+            "center_y_px": 1128,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "6",
+            "center_x_mm": 34,
+            "center_y_mm": 100.3,
+            "center_x_px": 402,
+            "center_y_px": 1185,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "7",
+            "center_x_mm": 34,
+            "center_y_mm": 105.1,
+            "center_x_px": 402,
+            "center_y_px": 1241,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "8",
+            "center_x_mm": 34,
+            "center_y_mm": 109.9,
+            "center_x_px": 402,
+            "center_y_px": 1298,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "9",
+            "center_x_mm": 34,
+            "center_y_mm": 114.7,
+            "center_x_px": 402,
+            "center_y_px": 1355,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          }
+        ]
+      },
+      {
+        "column_index": 1,
+        "label": "Tens",
+        "write_box": {
+          "x_mm": 44.5,
+          "y_mm": 59,
+          "width_mm": 7,
+          "height_mm": 7
+        },
+        "digits": [
+          {
+            "digit": "0",
+            "center_x_mm": 48,
+            "center_y_mm": 71.5,
+            "center_x_px": 567,
+            "center_y_px": 844,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "1",
+            "center_x_mm": 48,
+            "center_y_mm": 76.3,
+            "center_x_px": 567,
+            "center_y_px": 901,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "2",
+            "center_x_mm": 48,
+            "center_y_mm": 81.1,
+            "center_x_px": 567,
+            "center_y_px": 958,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "3",
+            "center_x_mm": 48,
+            "center_y_mm": 85.9,
+            "center_x_px": 567,
+            "center_y_px": 1015,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "4",
+            "center_x_mm": 48,
+            "center_y_mm": 90.7,
+            "center_x_px": 567,
+            "center_y_px": 1071,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "5",
+            "center_x_mm": 48,
+            "center_y_mm": 95.5,
+            "center_x_px": 567,
+            "center_y_px": 1128,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "6",
+            "center_x_mm": 48,
+            "center_y_mm": 100.3,
+            "center_x_px": 567,
+            "center_y_px": 1185,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "7",
+            "center_x_mm": 48,
+            "center_y_mm": 105.1,
+            "center_x_px": 567,
+            "center_y_px": 1241,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "8",
+            "center_x_mm": 48,
+            "center_y_mm": 109.9,
+            "center_x_px": 567,
+            "center_y_px": 1298,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "9",
+            "center_x_mm": 48,
+            "center_y_mm": 114.7,
+            "center_x_px": 567,
+            "center_y_px": 1355,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          }
+        ]
+      },
+      {
+        "column_index": 2,
+        "label": "Ones",
+        "write_box": {
+          "x_mm": 58.5,
+          "y_mm": 59,
+          "width_mm": 7,
+          "height_mm": 7
+        },
+        "digits": [
+          {
+            "digit": "0",
+            "center_x_mm": 62,
+            "center_y_mm": 71.5,
+            "center_x_px": 732,
+            "center_y_px": 844,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "1",
+            "center_x_mm": 62,
+            "center_y_mm": 76.3,
+            "center_x_px": 732,
+            "center_y_px": 901,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "2",
+            "center_x_mm": 62,
+            "center_y_mm": 81.1,
+            "center_x_px": 732,
+            "center_y_px": 958,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "3",
+            "center_x_mm": 62,
+            "center_y_mm": 85.9,
+            "center_x_px": 732,
+            "center_y_px": 1015,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "4",
+            "center_x_mm": 62,
+            "center_y_mm": 90.7,
+            "center_x_px": 732,
+            "center_y_px": 1071,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "5",
+            "center_x_mm": 62,
+            "center_y_mm": 95.5,
+            "center_x_px": 732,
+            "center_y_px": 1128,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "6",
+            "center_x_mm": 62,
+            "center_y_mm": 100.3,
+            "center_x_px": 732,
+            "center_y_px": 1185,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "7",
+            "center_x_mm": 62,
+            "center_y_mm": 105.1,
+            "center_x_px": 732,
+            "center_y_px": 1241,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "8",
+            "center_x_mm": 62,
+            "center_y_mm": 109.9,
+            "center_x_px": 732,
+            "center_y_px": 1298,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          },
+          {
+            "digit": "9",
+            "center_x_mm": 62,
+            "center_y_mm": 114.7,
+            "center_x_px": 732,
+            "center_y_px": 1355,
+            "radius_mm": 1.9,
+            "inner_roi_radius_mm": 1.45
+          }
+        ]
+      }
+    ]
+  },
+  "instructions_region": {
+    "x_mm": 79,
+    "y_mm": 52,
+    "width_mm": 62,
+    "height_mm": 68
+  },
+  "qr_region": {
+    "region": {
+      "x_mm": 146,
+      "y_mm": 52,
+      "width_mm": 42,
+      "height_mm": 68
+    },
+    "image": {
+      "x_mm": 150,
+      "y_mm": 56,
+      "width_mm": 34,
+      "height_mm": 34
+    }
+  },
+  "answer_grid": {
+    "region": {
+      "x_mm": 22,
+      "y_mm": 126,
+      "width_mm": 166,
+      "height_mm": 142
+    },
+    "max_questions": 60,
+    "columns": 3,
+    "rows_per_column": 20,
+    "column_origins_x_mm": [
+      24,
+      82,
+      140
+    ],
+    "option_offsets_x_mm": {
+      "A": 14,
+      "B": 24,
+      "C": 34,
+      "D": 44
+    },
+    "start_y_mm": 138,
+    "row_step_mm": 6.5,
+    "bubble_radius_mm": 2.1,
+    "inner_roi_radius_mm": 1.55,
+    "questions": [
+      {
+        "question_number": 1,
+        "column": 0,
+        "row": 0,
+        "label_x_mm": 24,
+        "center_y_mm": 138,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 138,
+            "center_x_px": 449,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 138,
+            "center_x_px": 567,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 138,
+            "center_x_px": 685,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 138,
+            "center_x_px": 803,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 2,
+        "column": 0,
+        "row": 1,
+        "label_x_mm": 24,
+        "center_y_mm": 144.5,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 144.5,
+            "center_x_px": 449,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 144.5,
+            "center_x_px": 567,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 144.5,
+            "center_x_px": 685,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 144.5,
+            "center_x_px": 803,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 3,
+        "column": 0,
+        "row": 2,
+        "label_x_mm": 24,
+        "center_y_mm": 151,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 151,
+            "center_x_px": 449,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 151,
+            "center_x_px": 567,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 151,
+            "center_x_px": 685,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 151,
+            "center_x_px": 803,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 4,
+        "column": 0,
+        "row": 3,
+        "label_x_mm": 24,
+        "center_y_mm": 157.5,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 157.5,
+            "center_x_px": 449,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 157.5,
+            "center_x_px": 567,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 157.5,
+            "center_x_px": 685,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 157.5,
+            "center_x_px": 803,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 5,
+        "column": 0,
+        "row": 4,
+        "label_x_mm": 24,
+        "center_y_mm": 164,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 164,
+            "center_x_px": 449,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 164,
+            "center_x_px": 567,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 164,
+            "center_x_px": 685,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 164,
+            "center_x_px": 803,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 6,
+        "column": 0,
+        "row": 5,
+        "label_x_mm": 24,
+        "center_y_mm": 170.5,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 170.5,
+            "center_x_px": 449,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 170.5,
+            "center_x_px": 567,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 170.5,
+            "center_x_px": 685,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 170.5,
+            "center_x_px": 803,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 7,
+        "column": 0,
+        "row": 6,
+        "label_x_mm": 24,
+        "center_y_mm": 177,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 177,
+            "center_x_px": 449,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 177,
+            "center_x_px": 567,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 177,
+            "center_x_px": 685,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 177,
+            "center_x_px": 803,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 8,
+        "column": 0,
+        "row": 7,
+        "label_x_mm": 24,
+        "center_y_mm": 183.5,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 183.5,
+            "center_x_px": 449,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 183.5,
+            "center_x_px": 567,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 183.5,
+            "center_x_px": 685,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 183.5,
+            "center_x_px": 803,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 9,
+        "column": 0,
+        "row": 8,
+        "label_x_mm": 24,
+        "center_y_mm": 190,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 190,
+            "center_x_px": 449,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 190,
+            "center_x_px": 567,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 190,
+            "center_x_px": 685,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 190,
+            "center_x_px": 803,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 10,
+        "column": 0,
+        "row": 9,
+        "label_x_mm": 24,
+        "center_y_mm": 196.5,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 196.5,
+            "center_x_px": 449,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 196.5,
+            "center_x_px": 567,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 196.5,
+            "center_x_px": 685,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 196.5,
+            "center_x_px": 803,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 11,
+        "column": 0,
+        "row": 10,
+        "label_x_mm": 24,
+        "center_y_mm": 203,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 203,
+            "center_x_px": 449,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 203,
+            "center_x_px": 567,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 203,
+            "center_x_px": 685,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 203,
+            "center_x_px": 803,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 12,
+        "column": 0,
+        "row": 11,
+        "label_x_mm": 24,
+        "center_y_mm": 209.5,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 209.5,
+            "center_x_px": 449,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 209.5,
+            "center_x_px": 567,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 209.5,
+            "center_x_px": 685,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 209.5,
+            "center_x_px": 803,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 13,
+        "column": 0,
+        "row": 12,
+        "label_x_mm": 24,
+        "center_y_mm": 216,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 216,
+            "center_x_px": 449,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 216,
+            "center_x_px": 567,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 216,
+            "center_x_px": 685,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 216,
+            "center_x_px": 803,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 14,
+        "column": 0,
+        "row": 13,
+        "label_x_mm": 24,
+        "center_y_mm": 222.5,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 222.5,
+            "center_x_px": 449,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 222.5,
+            "center_x_px": 567,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 222.5,
+            "center_x_px": 685,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 222.5,
+            "center_x_px": 803,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 15,
+        "column": 0,
+        "row": 14,
+        "label_x_mm": 24,
+        "center_y_mm": 229,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 229,
+            "center_x_px": 449,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 229,
+            "center_x_px": 567,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 229,
+            "center_x_px": 685,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 229,
+            "center_x_px": 803,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 16,
+        "column": 0,
+        "row": 15,
+        "label_x_mm": 24,
+        "center_y_mm": 235.5,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 235.5,
+            "center_x_px": 449,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 235.5,
+            "center_x_px": 567,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 235.5,
+            "center_x_px": 685,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 235.5,
+            "center_x_px": 803,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 17,
+        "column": 0,
+        "row": 16,
+        "label_x_mm": 24,
+        "center_y_mm": 242,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 242,
+            "center_x_px": 449,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 242,
+            "center_x_px": 567,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 242,
+            "center_x_px": 685,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 242,
+            "center_x_px": 803,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 18,
+        "column": 0,
+        "row": 17,
+        "label_x_mm": 24,
+        "center_y_mm": 248.5,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 248.5,
+            "center_x_px": 449,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 248.5,
+            "center_x_px": 567,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 248.5,
+            "center_x_px": 685,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 248.5,
+            "center_x_px": 803,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 19,
+        "column": 0,
+        "row": 18,
+        "label_x_mm": 24,
+        "center_y_mm": 255,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 255,
+            "center_x_px": 449,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 255,
+            "center_x_px": 567,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 255,
+            "center_x_px": 685,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 255,
+            "center_x_px": 803,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 20,
+        "column": 0,
+        "row": 19,
+        "label_x_mm": 24,
+        "center_y_mm": 261.5,
+        "options": {
+          "A": {
+            "center_x_mm": 38,
+            "center_y_mm": 261.5,
+            "center_x_px": 449,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 48,
+            "center_y_mm": 261.5,
+            "center_x_px": 567,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 58,
+            "center_y_mm": 261.5,
+            "center_x_px": 685,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 68,
+            "center_y_mm": 261.5,
+            "center_x_px": 803,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 21,
+        "column": 1,
+        "row": 0,
+        "label_x_mm": 82,
+        "center_y_mm": 138,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 138,
+            "center_x_px": 1134,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 138,
+            "center_x_px": 1252,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 138,
+            "center_x_px": 1370,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 138,
+            "center_x_px": 1488,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 22,
+        "column": 1,
+        "row": 1,
+        "label_x_mm": 82,
+        "center_y_mm": 144.5,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 144.5,
+            "center_x_px": 1134,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 144.5,
+            "center_x_px": 1252,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 144.5,
+            "center_x_px": 1370,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 144.5,
+            "center_x_px": 1488,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 23,
+        "column": 1,
+        "row": 2,
+        "label_x_mm": 82,
+        "center_y_mm": 151,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 151,
+            "center_x_px": 1134,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 151,
+            "center_x_px": 1252,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 151,
+            "center_x_px": 1370,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 151,
+            "center_x_px": 1488,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 24,
+        "column": 1,
+        "row": 3,
+        "label_x_mm": 82,
+        "center_y_mm": 157.5,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 157.5,
+            "center_x_px": 1134,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 157.5,
+            "center_x_px": 1252,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 157.5,
+            "center_x_px": 1370,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 157.5,
+            "center_x_px": 1488,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 25,
+        "column": 1,
+        "row": 4,
+        "label_x_mm": 82,
+        "center_y_mm": 164,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 164,
+            "center_x_px": 1134,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 164,
+            "center_x_px": 1252,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 164,
+            "center_x_px": 1370,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 164,
+            "center_x_px": 1488,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 26,
+        "column": 1,
+        "row": 5,
+        "label_x_mm": 82,
+        "center_y_mm": 170.5,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 170.5,
+            "center_x_px": 1134,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 170.5,
+            "center_x_px": 1252,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 170.5,
+            "center_x_px": 1370,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 170.5,
+            "center_x_px": 1488,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 27,
+        "column": 1,
+        "row": 6,
+        "label_x_mm": 82,
+        "center_y_mm": 177,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 177,
+            "center_x_px": 1134,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 177,
+            "center_x_px": 1252,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 177,
+            "center_x_px": 1370,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 177,
+            "center_x_px": 1488,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 28,
+        "column": 1,
+        "row": 7,
+        "label_x_mm": 82,
+        "center_y_mm": 183.5,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 183.5,
+            "center_x_px": 1134,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 183.5,
+            "center_x_px": 1252,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 183.5,
+            "center_x_px": 1370,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 183.5,
+            "center_x_px": 1488,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 29,
+        "column": 1,
+        "row": 8,
+        "label_x_mm": 82,
+        "center_y_mm": 190,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 190,
+            "center_x_px": 1134,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 190,
+            "center_x_px": 1252,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 190,
+            "center_x_px": 1370,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 190,
+            "center_x_px": 1488,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 30,
+        "column": 1,
+        "row": 9,
+        "label_x_mm": 82,
+        "center_y_mm": 196.5,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 196.5,
+            "center_x_px": 1134,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 196.5,
+            "center_x_px": 1252,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 196.5,
+            "center_x_px": 1370,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 196.5,
+            "center_x_px": 1488,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 31,
+        "column": 1,
+        "row": 10,
+        "label_x_mm": 82,
+        "center_y_mm": 203,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 203,
+            "center_x_px": 1134,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 203,
+            "center_x_px": 1252,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 203,
+            "center_x_px": 1370,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 203,
+            "center_x_px": 1488,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 32,
+        "column": 1,
+        "row": 11,
+        "label_x_mm": 82,
+        "center_y_mm": 209.5,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 209.5,
+            "center_x_px": 1134,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 209.5,
+            "center_x_px": 1252,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 209.5,
+            "center_x_px": 1370,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 209.5,
+            "center_x_px": 1488,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 33,
+        "column": 1,
+        "row": 12,
+        "label_x_mm": 82,
+        "center_y_mm": 216,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 216,
+            "center_x_px": 1134,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 216,
+            "center_x_px": 1252,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 216,
+            "center_x_px": 1370,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 216,
+            "center_x_px": 1488,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 34,
+        "column": 1,
+        "row": 13,
+        "label_x_mm": 82,
+        "center_y_mm": 222.5,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 222.5,
+            "center_x_px": 1134,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 222.5,
+            "center_x_px": 1252,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 222.5,
+            "center_x_px": 1370,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 222.5,
+            "center_x_px": 1488,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 35,
+        "column": 1,
+        "row": 14,
+        "label_x_mm": 82,
+        "center_y_mm": 229,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 229,
+            "center_x_px": 1134,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 229,
+            "center_x_px": 1252,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 229,
+            "center_x_px": 1370,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 229,
+            "center_x_px": 1488,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 36,
+        "column": 1,
+        "row": 15,
+        "label_x_mm": 82,
+        "center_y_mm": 235.5,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 235.5,
+            "center_x_px": 1134,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 235.5,
+            "center_x_px": 1252,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 235.5,
+            "center_x_px": 1370,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 235.5,
+            "center_x_px": 1488,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 37,
+        "column": 1,
+        "row": 16,
+        "label_x_mm": 82,
+        "center_y_mm": 242,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 242,
+            "center_x_px": 1134,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 242,
+            "center_x_px": 1252,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 242,
+            "center_x_px": 1370,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 242,
+            "center_x_px": 1488,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 38,
+        "column": 1,
+        "row": 17,
+        "label_x_mm": 82,
+        "center_y_mm": 248.5,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 248.5,
+            "center_x_px": 1134,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 248.5,
+            "center_x_px": 1252,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 248.5,
+            "center_x_px": 1370,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 248.5,
+            "center_x_px": 1488,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 39,
+        "column": 1,
+        "row": 18,
+        "label_x_mm": 82,
+        "center_y_mm": 255,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 255,
+            "center_x_px": 1134,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 255,
+            "center_x_px": 1252,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 255,
+            "center_x_px": 1370,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 255,
+            "center_x_px": 1488,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 40,
+        "column": 1,
+        "row": 19,
+        "label_x_mm": 82,
+        "center_y_mm": 261.5,
+        "options": {
+          "A": {
+            "center_x_mm": 96,
+            "center_y_mm": 261.5,
+            "center_x_px": 1134,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 106,
+            "center_y_mm": 261.5,
+            "center_x_px": 1252,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 116,
+            "center_y_mm": 261.5,
+            "center_x_px": 1370,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 126,
+            "center_y_mm": 261.5,
+            "center_x_px": 1488,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 41,
+        "column": 2,
+        "row": 0,
+        "label_x_mm": 140,
+        "center_y_mm": 138,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 138,
+            "center_x_px": 1819,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 138,
+            "center_x_px": 1937,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 138,
+            "center_x_px": 2055,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 138,
+            "center_x_px": 2173,
+            "center_y_px": 1630,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 42,
+        "column": 2,
+        "row": 1,
+        "label_x_mm": 140,
+        "center_y_mm": 144.5,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 144.5,
+            "center_x_px": 1819,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 144.5,
+            "center_x_px": 1937,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 144.5,
+            "center_x_px": 2055,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 144.5,
+            "center_x_px": 2173,
+            "center_y_px": 1707,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 43,
+        "column": 2,
+        "row": 2,
+        "label_x_mm": 140,
+        "center_y_mm": 151,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 151,
+            "center_x_px": 1819,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 151,
+            "center_x_px": 1937,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 151,
+            "center_x_px": 2055,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 151,
+            "center_x_px": 2173,
+            "center_y_px": 1783,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 44,
+        "column": 2,
+        "row": 3,
+        "label_x_mm": 140,
+        "center_y_mm": 157.5,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 157.5,
+            "center_x_px": 1819,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 157.5,
+            "center_x_px": 1937,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 157.5,
+            "center_x_px": 2055,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 157.5,
+            "center_x_px": 2173,
+            "center_y_px": 1860,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 45,
+        "column": 2,
+        "row": 4,
+        "label_x_mm": 140,
+        "center_y_mm": 164,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 164,
+            "center_x_px": 1819,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 164,
+            "center_x_px": 1937,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 164,
+            "center_x_px": 2055,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 164,
+            "center_x_px": 2173,
+            "center_y_px": 1937,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 46,
+        "column": 2,
+        "row": 5,
+        "label_x_mm": 140,
+        "center_y_mm": 170.5,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 170.5,
+            "center_x_px": 1819,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 170.5,
+            "center_x_px": 1937,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 170.5,
+            "center_x_px": 2055,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 170.5,
+            "center_x_px": 2173,
+            "center_y_px": 2014,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 47,
+        "column": 2,
+        "row": 6,
+        "label_x_mm": 140,
+        "center_y_mm": 177,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 177,
+            "center_x_px": 1819,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 177,
+            "center_x_px": 1937,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 177,
+            "center_x_px": 2055,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 177,
+            "center_x_px": 2173,
+            "center_y_px": 2091,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 48,
+        "column": 2,
+        "row": 7,
+        "label_x_mm": 140,
+        "center_y_mm": 183.5,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 183.5,
+            "center_x_px": 1819,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 183.5,
+            "center_x_px": 1937,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 183.5,
+            "center_x_px": 2055,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 183.5,
+            "center_x_px": 2173,
+            "center_y_px": 2167,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 49,
+        "column": 2,
+        "row": 8,
+        "label_x_mm": 140,
+        "center_y_mm": 190,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 190,
+            "center_x_px": 1819,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 190,
+            "center_x_px": 1937,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 190,
+            "center_x_px": 2055,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 190,
+            "center_x_px": 2173,
+            "center_y_px": 2244,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 50,
+        "column": 2,
+        "row": 9,
+        "label_x_mm": 140,
+        "center_y_mm": 196.5,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 196.5,
+            "center_x_px": 1819,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 196.5,
+            "center_x_px": 1937,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 196.5,
+            "center_x_px": 2055,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 196.5,
+            "center_x_px": 2173,
+            "center_y_px": 2321,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 51,
+        "column": 2,
+        "row": 10,
+        "label_x_mm": 140,
+        "center_y_mm": 203,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 203,
+            "center_x_px": 1819,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 203,
+            "center_x_px": 1937,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 203,
+            "center_x_px": 2055,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 203,
+            "center_x_px": 2173,
+            "center_y_px": 2398,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 52,
+        "column": 2,
+        "row": 11,
+        "label_x_mm": 140,
+        "center_y_mm": 209.5,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 209.5,
+            "center_x_px": 1819,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 209.5,
+            "center_x_px": 1937,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 209.5,
+            "center_x_px": 2055,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 209.5,
+            "center_x_px": 2173,
+            "center_y_px": 2474,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 53,
+        "column": 2,
+        "row": 12,
+        "label_x_mm": 140,
+        "center_y_mm": 216,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 216,
+            "center_x_px": 1819,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 216,
+            "center_x_px": 1937,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 216,
+            "center_x_px": 2055,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 216,
+            "center_x_px": 2173,
+            "center_y_px": 2551,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 54,
+        "column": 2,
+        "row": 13,
+        "label_x_mm": 140,
+        "center_y_mm": 222.5,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 222.5,
+            "center_x_px": 1819,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 222.5,
+            "center_x_px": 1937,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 222.5,
+            "center_x_px": 2055,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 222.5,
+            "center_x_px": 2173,
+            "center_y_px": 2628,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 55,
+        "column": 2,
+        "row": 14,
+        "label_x_mm": 140,
+        "center_y_mm": 229,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 229,
+            "center_x_px": 1819,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 229,
+            "center_x_px": 1937,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 229,
+            "center_x_px": 2055,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 229,
+            "center_x_px": 2173,
+            "center_y_px": 2705,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 56,
+        "column": 2,
+        "row": 15,
+        "label_x_mm": 140,
+        "center_y_mm": 235.5,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 235.5,
+            "center_x_px": 1819,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 235.5,
+            "center_x_px": 1937,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 235.5,
+            "center_x_px": 2055,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 235.5,
+            "center_x_px": 2173,
+            "center_y_px": 2781,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 57,
+        "column": 2,
+        "row": 16,
+        "label_x_mm": 140,
+        "center_y_mm": 242,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 242,
+            "center_x_px": 1819,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 242,
+            "center_x_px": 1937,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 242,
+            "center_x_px": 2055,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 242,
+            "center_x_px": 2173,
+            "center_y_px": 2858,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 58,
+        "column": 2,
+        "row": 17,
+        "label_x_mm": 140,
+        "center_y_mm": 248.5,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 248.5,
+            "center_x_px": 1819,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 248.5,
+            "center_x_px": 1937,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 248.5,
+            "center_x_px": 2055,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 248.5,
+            "center_x_px": 2173,
+            "center_y_px": 2935,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 59,
+        "column": 2,
+        "row": 18,
+        "label_x_mm": 140,
+        "center_y_mm": 255,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 255,
+            "center_x_px": 1819,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 255,
+            "center_x_px": 1937,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 255,
+            "center_x_px": 2055,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 255,
+            "center_x_px": 2173,
+            "center_y_px": 3012,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      },
+      {
+        "question_number": 60,
+        "column": 2,
+        "row": 19,
+        "label_x_mm": 140,
+        "center_y_mm": 261.5,
+        "options": {
+          "A": {
+            "center_x_mm": 154,
+            "center_y_mm": 261.5,
+            "center_x_px": 1819,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "B": {
+            "center_x_mm": 164,
+            "center_y_mm": 261.5,
+            "center_x_px": 1937,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "C": {
+            "center_x_mm": 174,
+            "center_y_mm": 261.5,
+            "center_x_px": 2055,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          },
+          "D": {
+            "center_x_mm": 184,
+            "center_y_mm": 261.5,
+            "center_x_px": 2173,
+            "center_y_px": 3089,
+            "radius_mm": 2.1,
+            "inner_roi_radius_mm": 1.55
+          }
+        }
+      }
+    ]
+  }
+}

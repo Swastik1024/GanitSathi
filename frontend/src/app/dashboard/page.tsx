@@ -159,7 +159,9 @@ export default function DashboardPage() {
                   key={item.id}
                   type="button"
                   onClick={() => {
-                    if (!item.active) {
+                    if (item.id === "exams") {
+                      router.push("/faculty/exams");
+                    } else if (!item.active) {
                       setNotice(`${item.label} view will be enabled in the next step.`);
                     }
                   }}
