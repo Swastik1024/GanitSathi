@@ -1,0 +1,245 @@
+// GanitSathi — Starter Prisma Schema (PostgreSQL)
+// Enforces UUID primary keys, tenant scoping (institution_id),
+// VARCHAR roll_number/omr_code (preserves leading zeroes like "015"),
+// and no student logins.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  INSTITUTION_ADMIN
+  FACULTY
+}
+
+enum RecordStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum ExamStatus {
+  DRAFT
+  FINALIZED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ScanStatus {
+  QUEUED
+  PROCESSING
+  MANUAL_REVIEW
+  RESCAN_REQUIRED
+  APPROVED
+  REJECTED
+}
+
+enum AnswerState {
+  SINGLE_MARK
+  BLANK
+  MULTIPLE_MARK
+  AMBIGUOUS
+}
+
+model Institution {
+  id              String   @id @default(uuid()) @db.Uuid
+  institutionName String
+  institutionCode String   @unique
+  address         String?
+  status          RecordStatus @default(ACTIVE)
+  createdAt       DateTime @default(now())
+
+  memberships     InstitutionMembership[]
+  academicYears   AcademicYear[]
+  classSections   ClassSection[]
+  studentProfiles StudentProfile[]
+  examinations    Examination[]
+  auditLogs       AuditLog[]
+}
+
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  name         String
+  email        String       @unique
+  phone        String?
+  passwordHash String
+  status       RecordStatus @default(ACTIVE)
+  createdAt    DateTime     @default(now())
+
+  memberships InstitutionMembership[]
+  auditLogs   AuditLog[]
+}
+
+model InstitutionMembership {
+  id            String       @id @default(uuid()) @db.Uuid
+  institutionId String       @db.Uuid
+  userId        String       @db.Uuid
+  role          UserRole
+  status        RecordStatus @default(ACTIVE)
+
+  institution Institution @relation(fields: [institutionId], references: [id])
+  user        User        @relation(fields: [userId], references: [id])
+
+  @@unique([institutionId, userId])
+}
+
+model AcademicYear {
+  id            String   @id @default(uuid()) @db.Uuid
+  institutionId String   @db.Uuid
+  label         String
+  startDate     DateTime
+  endDate       DateTime
+  isActive      Boolean  @default(false)
+
+  institution   Institution         @relation(fields: [institutionId], references: [id])
+  classSections ClassSection[]
+  enrollments   StudentEnrollment[]
+}
+
+model ClassSection {
+  id             String       @id @default(uuid()) @db.Uuid
+  institutionId  String       @db.Uuid
+  academicYearId String       @db.Uuid
+  standardNumber Int
+  division       String
+  status         RecordStatus @default(ACTIVE)
+
+  institution  Institution         @relation(fields: [institutionId], references: [id])
+  academicYear AcademicYear        @relation(fields: [academicYearId], references: [id])
+  enrollments  StudentEnrollment[]
+  examinations Examination[]
+}
+
+model StudentProfile {
+  id                  String       @id @default(uuid()) @db.Uuid
+  institutionId       String       @db.Uuid
+  studentName         String
+  internalStudentCode String?
+  status              RecordStatus @default(ACTIVE)
+  createdAt           DateTime     @default(now())
+
+  institution Institution         @relation(fields: [institutionId], references: [id])
+  enrollments StudentEnrollment[]
+}
+
+model StudentEnrollment {
+  id             String       @id @default(uuid()) @db.Uuid
+  studentId      String       @db.Uuid
+  classSectionId String       @db.Uuid
+  academicYearId String       @db.Uuid
+  institutionId  String       @db.Uuid
+  rollNumber     String       @db.VarChar(20) // Stored as VARCHAR to preserve leading zeroes (e.g. "015")
+  omrCode        String       @db.VarChar(20)
+  status         RecordStatus @default(ACTIVE)
+
+  student      StudentProfile      @relation(fields: [studentId], references: [id])
+  classSection ClassSection        @relation(fields: [classSectionId], references: [id])
+  academicYear AcademicYear        @relation(fields: [academicYearId], references: [id])
+  results      ExaminationResult[]
+
+  @@unique([institutionId, academicYearId, classSectionId, rollNumber])
+}
+
+model Examination {
+  id             String     @id @default(uuid()) @db.Uuid
+  institutionId  String     @db.Uuid
+  classSectionId String     @db.Uuid
+  examCode       String
+  name           String
+  totalQuestions Int
+  totalMarks     Float
+  status         ExamStatus @default(DRAFT)
+  createdBy      String     @db.Uuid
+  createdAt      DateTime   @default(now())
+
+  institution  Institution         @relation(fields: [institutionId], references: [id])
+  classSection ClassSection        @relation(fields: [classSectionId], references: [id])
+  questions    ExamQuestion[]
+  omrScans     OmrScan[]
+  results      ExaminationResult[]
+}
+
+model ExamQuestion {
+  id             String @id @default(uuid()) @db.Uuid
+  examId         String @db.Uuid
+  questionNumber Int
+  questionText   String
+  optionA        String
+  optionB        String
+  optionC        String
+  optionD        String
+  correctOption  String @db.VarChar(1) // Locked snapshot after exam finalization
+  marks          Float  @default(1)
+
+  exam Examination @relation(fields: [examId], references: [id])
+
+  @@unique([examId, questionNumber])
+}
+
+model OmrScan {
+  id                  String     @id @default(uuid()) @db.Uuid
+  examId              String     @db.Uuid
+  sheetSerial         String?
+  uploadedBy          String     @db.Uuid
+  fileUri             String
+  detectedOmrCode     String?    @db.VarChar(20)
+  matchedEnrollmentId String?    @db.Uuid
+  reviewReason        String?
+  status              ScanStatus @default(QUEUED)
+  createdAt           DateTime   @default(now())
+
+  exam    Examination     @relation(fields: [examId], references: [id])
+  answers OmrScanAnswer[]
+}
+
+model OmrScanAnswer {
+  id              String      @id @default(uuid()) @db.Uuid
+  scanId          String      @db.Uuid
+  questionNumber  Int
+  detectedOption  String?     @db.VarChar(1)
+  state           AnswerState
+  confidenceScore Float
+
+  scan OmrScan @relation(fields: [scanId], references: [id])
+
+  @@unique([scanId, questionNumber])
+}
+
+model ExaminationResult {
+  id             String    @id @default(uuid()) @db.Uuid
+  examId         String    @db.Uuid
+  enrollmentId   String    @db.Uuid
+  scanId         String    @db.Uuid
+  totalMarks     Float
+  correctCount   Int
+  incorrectCount Int
+  blankCount     Int
+  approvedBy     String?   @db.Uuid
+  approvedAt     DateTime?
+
+  exam       Examination       @relation(fields: [examId], references: [id])
+  enrollment StudentEnrollment @relation(fields: [enrollmentId], references: [id])
+
+  @@unique([examId, enrollmentId])
+}
+
+model AuditLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  institutionId String   @db.Uuid
+  userId        String   @db.Uuid
+  action        String
+  entityType    String
+  entityId      String
+  reason        String?
+  details       Json?
+  createdAt     DateTime @default(now())
+
+  institution Institution @relation(fields: [institutionId], references: [id])
+  user        User        @relation(fields: [userId], references: [id])
+}

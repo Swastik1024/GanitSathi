@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual OMR Review — GanitSathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00164E',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D8E2FF',
+        'on-secondary-container': '#001A42',
+        'accent-blue': '#3B82F6',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Simple Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <a href="../login-welcome/LoginWelcome.html" class="flex items-center gap-2.5 px-2 py-1">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-primary text-title-md" aria-hidden="true">calculate</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">GanitSathi</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Maharashtra Board</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Institution Admin</span>
+          </a>
+          <a href="../lessons-library/LessonsLibrary.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_lesson</span>
+            <span data-design-text-token="label-lg">Maths Lessons</span>
+          </a>
+          <a href="../exam-omr-generator/ExamOmrGenerator.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Exam &amp; OMR</span>
+          </a>
+          <a href="../manual-omr-review/ManualOmrReview.html" aria-current="page" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded bg-primary-container text-primary font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">OMR Review</span>
+            </span>
+            <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-outline-variant flex items-center justify-between gap-2 px-2">
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sunita Patil</span>
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Maths Faculty • Std 8–10</span>
+        </div>
+        <a href="../login-welcome/LoginWelcome.html" aria-label="Sign out" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Distraction-Free Split-Screen Content -->
+    <main class="flex-1 p-8 max-w-6xl mx-auto flex flex-col gap-6">
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Manual OMR Review
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Unit Test 2 — Quadratic Equations • Sheet 1 of 3 needing review
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Detected (18)</span>
+          </span>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-sm">Needs Review (2)</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Split Screen: Left = Scanned OMR Sheet with Color-Coded Highlights; Right = Review Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Half: Scanned OMR Sheet Preview -->
+        <section aria-label="Scanned OMR sheet preview" class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Scanned Sheet Preview</h2>
+            <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">Roll #015</span>
+          </div>
+
+          <div class="relative bg-surface-container-low border border-outline-variant rounded-lg p-3 flex justify-center overflow-hidden">
+            <div class="relative w-full max-w-md">
+              <img src="images/image_1.png" alt="Scanned OMR sheet for Roll Number 015 with color-coded bubble highlights" class="w-full rounded border border-outline-variant block">
+
+              <!-- Color-coded Bubble Highlight Overlays -->
+              <svg viewBox="0 0 400 533" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                <!-- Green = Detected rows -->
+                <rect x="46" y="210" width="138" height="22" rx="4" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="2"></rect>
+                <rect x="46" y="242" width="138" height="22" rx="4" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="2"></rect>
+                <rect x="46" y="274" width="138" height="22" rx="4" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="2"></rect>
+
+                <!-- Amber = Needs Review (Q7) -->
+                <rect x="46" y="308" width="138" height="24" rx="4" fill="#F59E0B" fill-opacity="0.24" stroke="#F59E0B" stroke-width="2.5"></rect>
+
+                <!-- Green = Detected rows -->
+                <rect x="216" y="210" width="138" height="22" rx="4" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="2"></rect>
+                <rect x="216" y="242" width="138" height="22" rx="4" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="2"></rect>
+
+                <!-- Amber = Needs Review (Q14) -->
+                <rect x="216" y="274" width="138" height="24" rx="4" fill="#F59E0B" fill-opacity="0.24" stroke="#F59E0B" stroke-width="2.5"></rect>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Half: Student Info + Flagged Questions + Reason + Approve & Save -->
+        <section aria-label="Flagged questions review" class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-6">
+          <!-- Detected Roll Number & Matched Student Name -->
+          <div class="p-4 rounded-lg bg-surface border border-outline-variant flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Matched Student</span>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Aarav Kulkarni</h2>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Std 10 - A</span>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Roll Number</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-mono text-headline-md tabular-nums" data-design-text-token="headline-md">015</span>
+            </div>
+          </div>
+
+          <!-- Only Flagged / Ambiguous Questions -->
+          <div class="flex flex-col gap-4">
+            <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Flagged Questions (2)</h3>
+
+            <!-- Flagged Question 7 -->
+            <div class="p-4 rounded-lg border border-warning bg-warning-container flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-on-warning-container font-semibold tabular-nums" data-design-text-token="mono-md">Question 07</span>
+                <span class="font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">Faint pencil mark</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2.5" role="group" aria-label="Select answer for Question 7">
+                <button type="button" onclick="selectOption(this, &#39;q7&#39;)" class="q7-btn py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:border-accent-blue transition-colors duration-state-change ease-state-change">A</button>
+                <button type="button" onclick="selectOption(this, &#39;q7&#39;)" class="q7-btn py-2.5 rounded-lg border border-primary bg-primary text-on-primary font-label text-label-lg shadow-sm">B</button>
+                <button type="button" onclick="selectOption(this, &#39;q7&#39;)" class="q7-btn py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:border-accent-blue transition-colors duration-state-change ease-state-change">C</button>
+                <button type="button" onclick="selectOption(this, &#39;q7&#39;)" class="q7-btn py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:border-accent-blue transition-colors duration-state-change ease-state-change">D</button>
+              </div>
+            </div>
+
+            <!-- Flagged Question 14 -->
+            <div class="p-4 rounded-lg border border-warning bg-warning-container flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-on-warning-container font-semibold tabular-nums" data-design-text-token="mono-md">Question 14</span>
+                <span class="font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">Two bubbles partially marked</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2.5" role="group" aria-label="Select answer for Question 14">
+                <button type="button" onclick="selectOption(this, &#39;q14&#39;)" class="q14-btn py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:border-accent-blue transition-colors duration-state-change ease-state-change">A</button>
+                <button type="button" onclick="selectOption(this, &#39;q14&#39;)" class="q14-btn py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:border-accent-blue transition-colors duration-state-change ease-state-change">B</button>
+                <button type="button" onclick="selectOption(this, &#39;q14&#39;)" class="q14-btn py-2.5 rounded-lg border border-primary bg-primary text-on-primary font-label text-label-lg shadow-sm">C</button>
+                <button type="button" onclick="selectOption(this, &#39;q14&#39;)" class="q14-btn py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:border-accent-blue transition-colors duration-state-change ease-state-change">D</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Short Reason Text Box -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Reason</span>
+            <input type="text" placeholder="e.g. Student erased A and darkened C" value="Confirmed B on Q7 and C on Q14 after visual check" class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface placeholder:text-outline focus:border-accent-blue focus:ring-2 focus:ring-primary-container outline-none transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- Green Approve & Save Button -->
+          <button data-component-id="button-success" data-component-type="button" data-component-variant="success" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-success text-on-success font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-success transition-opacity duration-state-change ease-state-change shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Approve &amp; Save</span>
+          </button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function selectOption(clickedBtn, groupClass) {
+      var buttons = document.querySelectorAll('.' + groupClass + '-btn');
+      buttons.forEach(function (btn) {
+        btn.classList.remove('border-primary', 'bg-primary', 'text-on-primary', 'shadow-sm');
+        btn.classList.add('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+      });
+      clickedBtn.classList.remove('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+      clickedBtn.classList.add('border-primary', 'bg-primary', 'text-on-primary', 'shadow-sm');
+    }
+  </script>
+
+
+</body></html>

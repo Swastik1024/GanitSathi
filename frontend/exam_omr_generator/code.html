@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam &amp; OMR Generator — GanitSathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00164E',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D8E2FF',
+        'on-secondary-container': '#001A42',
+        'accent-blue': '#3B82F6',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Simple Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <a href="../login-welcome/LoginWelcome.html" class="flex items-center gap-2.5 px-2 py-1">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-primary text-title-md" aria-hidden="true">calculate</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">GanitSathi</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Maharashtra Board</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Institution Admin</span>
+          </a>
+          <a href="../lessons-library/LessonsLibrary.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_lesson</span>
+            <span data-design-text-token="label-lg">Maths Lessons</span>
+          </a>
+          <a href="../exam-omr-generator/ExamOmrGenerator.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Exam &amp; OMR</span>
+          </a>
+          <a href="../manual-omr-review/ManualOmrReview.html" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">OMR Review</span>
+            </span>
+            <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-outline-variant flex items-center justify-between gap-2 px-2">
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sunita Patil</span>
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Maths Faculty • Std 8–10</span>
+        </div>
+        <a href="../login-welcome/LoginWelcome.html" aria-label="Sign out" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 max-w-6xl mx-auto flex flex-col gap-8">
+      <header class="flex flex-col gap-1.5">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+          Exam &amp; OMR Generator
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Create a Maharashtra Board MCQ test and print ready-to-scan A4 OMR sheets.
+        </p>
+      </header>
+
+      <!-- Simple 3-Step Visual Bar -->
+      <nav aria-label="Exam creation steps" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-success-container text-on-success-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">1. Exam Details</span>
+        </div>
+        <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-success-container text-on-success-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">2. Pick Questions</span>
+        </div>
+        <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">3. Download PDFs</span>
+        </div>
+      </nav>
+
+      <!-- Split Workspace: Exam Summary & Questions (Left) + OMR Preview & Download (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Exam Details & Selected Questions -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-5">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Exam Details</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5 sm:col-span-2">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Exam Title</span>
+                <input type="text" value="Unit Test 2 — Quadratic Equations" class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface focus:border-accent-blue focus:ring-2 focus:ring-primary-container outline-none">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Class &amp; Division</span>
+                <select class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface focus:border-accent-blue focus:ring-2 focus:ring-primary-container outline-none">
+                  <option selected>Std 10 - A (38 students)</option>
+                  <option>Std 10 - B (36 students)</option>
+                  <option>Std 9 - A (40 students)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Total Questions</span>
+                <input type="text" value="20 MCQs (20 Marks)" readonly class="w-full px-3.5 py-2.5 rounded bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface tabular-nums">
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-4">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Selected Questions</h2>
+              <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">20 / 20 Selected</span>
+            </div>
+
+            <div class="divide-y divide-outline-variant">
+              <label class="py-3.5 flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" checked class="mt-1 rounded border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                  Q1. Which of the following is a quadratic equation? (x² + 5x − 2 = 0)
+                </span>
+              </label>
+              <label class="py-3.5 flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" checked class="mt-1 rounded border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                  Q2. Find the value of discriminant for x² + 7x − 1 = 0.
+                </span>
+              </label>
+              <label class="py-3.5 flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" checked class="mt-1 rounded border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                  Q3. One of the roots of equation x² + kx − 5 = 0 is 2; find k.
+                </span>
+              </label>
+              <label class="py-3.5 flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" checked class="mt-1 rounded border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                  Q4. If α + β = −3 and αβ = 2, write the quadratic equation.
+                </span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Visual A4 Blank OMR Sheet Preview & Download Buttons -->
+        <aside class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col gap-5">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">A4 OMR Sheet Preview</h2>
+            <span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Ready to Print</span>
+          </header>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col items-center gap-3">
+            <img src="images/image_1.png" alt="Clean A4 blank OMR sheet with corner markers, QR code, roll number bubbles, and A-D answer bubbles" class="w-full max-w-xs rounded border border-outline-variant shadow-sm">
+            <p class="font-body text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">
+              Includes 4 corner markers, QR code, Roll No. bubbles, and A–D grid
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-lg">Download OMR PDF</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+              <span data-design-text-token="label-lg">Download Question Paper PDF</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

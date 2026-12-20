@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Welcome — GanitSathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#00164E',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D8E2FF',
+        'on-secondary-container': '#001A42',
+        'accent-blue': '#3B82F6',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Visual Hero Panel -->
+    <section class="lg:col-span-7 relative min-h-96 lg:min-h-[1024px] bg-primary overflow-hidden flex flex-col justify-between p-8 lg:p-12" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <img src="images/image_1.png" alt="Indian school teacher smiling with students in a bright mathematics classroom" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-primary opacity-75"></div>
+
+      <!-- Top Brand Mark -->
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-lg bg-surface-container-lowest flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">calculate</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-on-primary" data-design-text-token="headline-md">GanitSathi</span>
+          <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Maharashtra State Board • Std 1–10</span>
+        </div>
+      </div>
+
+      <!-- Bottom Tagline -->
+      <div class="relative z-10 max-w-xl flex flex-col gap-4 pt-16">
+        <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-container-lowest text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm">Built for School Teachers &amp; Admins</span>
+        </span>
+        <h1 class="font-headline text-display-lg text-on-primary text-balance" data-design-text-token="display-lg">
+          Simple Maths Learning &amp; Smart OMR Evaluation
+        </h1>
+        <p class="font-body text-body-lg text-primary-container text-pretty max-w-lg" data-design-text-token="body-lg">
+          Teach Maharashtra Board Maths concepts on your classroom screen and grade printed OMR test sheets in seconds.
+        </p>
+      </div>
+    </section>
+
+    <!-- Right Staff Login Panel -->
+    <section class="lg:col-span-5 bg-surface flex items-center justify-center p-8 lg:p-12">
+      <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-8 shadow-sm flex flex-col gap-6">
+        <header class="flex flex-col gap-2">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Staff Sign In</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Sign in with your school faculty or administrator account.
+          </p>
+        </header>
+
+        <form action="../admin-dashboard/AdminDashboard.html" method="get" class="flex flex-col gap-5">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">School Email</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-outline text-title-md absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+              <input type="email" value="sunita.patil@vidyamandir.edu.in" placeholder="teacher@school.edu.in" inputmode="email" required class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface placeholder:text-outline focus:border-accent-blue focus:ring-2 focus:ring-primary-container outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
+
+          <!-- COMPONENT: input-field-password -->
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+              <a href="#forgot" class="font-label text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-outline text-title-md absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+              <input type="password" value="••••••••••••" autocomplete="current-password" required class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface placeholder:text-outline focus:border-accent-blue focus:ring-2 focus:ring-primary-container outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shadow-sm mt-1">
+            <span data-design-text-token="label-lg">Sign In</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <footer class="pt-4 border-t border-outline-variant flex items-center gap-2 text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">info</span>
+          <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+            For teachers and school administrators only. Students do not require a login.
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>
