@@ -59,10 +59,12 @@ model Institution {
   academicYears   AcademicYear[]
   classSections   ClassSection[]
   studentProfiles   StudentProfile[]
-  examinations      Examination[]
-  omrSheetInstances OmrSheetInstance[]
-  auditLogs         AuditLog[]
-  sessions          Session[]
+  examinations        Examination[]
+  omrSheetInstances   OmrSheetInstance[]
+  lessons             Lesson[]
+  displayPairingTokens DisplayPairingToken[]
+  auditLogs           AuditLog[]
+  sessions            Session[]
 }
 
 model User {
@@ -316,6 +318,7 @@ model Chapter {
 
   subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
   topics  Topic[]
+  lessons Lesson[]
 
   @@unique([subjectId, standardNumber, part, chapterNumber])
   @@index([standardNumber])
@@ -330,4 +333,49 @@ model Topic {
   chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
 
   @@unique([chapterId, topicNumber])
+}
+
+model Lesson {
+  id                String       @id @default(uuid()) @db.Uuid
+  institutionId     String       @db.Uuid
+  chapterId         String?      @db.Uuid
+  standardNumber    Int
+  title             String
+  summary           String?
+  language          String       @default("ENGLISH") @db.VarChar(16) // Hard rule: English only
+  videoUrl          String
+  thumbnailUrl      String?
+  durationSeconds   Int
+  isTeacherVerified Boolean      @default(false) // Mandatory teacher verification before display
+  verifiedBy        String?      @db.Uuid
+  verifiedAt        DateTime?
+  status            RecordStatus @default(ACTIVE)
+  createdBy         String       @db.Uuid
+  createdAt         DateTime     @default(now())
+
+  institution   Institution           @relation(fields: [institutionId], references: [id])
+  chapter       Chapter?              @relation(fields: [chapterId], references: [id])
+  pairingTokens DisplayPairingToken[]
+
+  @@index([institutionId])
+  @@index([standardNumber])
+}
+
+// Short-lived (5–10 min), read-only pairing token strictly scoped to ONE lesson media item.
+// Zero access to student records, answer keys, exams, or results.
+model DisplayPairingToken {
+  id            String    @id @default(uuid()) @db.Uuid
+  institutionId String    @db.Uuid
+  lessonId      String    @db.Uuid
+  tokenHash     String    @unique @db.VarChar(64) // SHA-256 hex digest of CSPRNG pairing token
+  createdBy     String    @db.Uuid
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  createdAt     DateTime  @default(now())
+
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  lesson      Lesson      @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([institutionId])
+  @@index([expiresAt])
 }

@@ -19,6 +19,7 @@ import {
   Layers,
   AlertTriangle,
   BarChart3,
+  BookOpen,
 } from "lucide-react";
 import {
   apiDownloadPdf,
@@ -429,6 +430,14 @@ export default function FacultyExamsPage() {
             >
               <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Dashboard</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => router.push("/faculty/lessons")}
+              className="w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-card hover:text-foreground"
+            >
+              <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Maths Lessons</span>
             </button>
             <button
               type="button"

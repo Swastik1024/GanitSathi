@@ -13,6 +13,7 @@ import { classSectionRoutes } from "./routes/classSections.js";
 import { examRoutes } from "./routes/exams.js";
 import { healthRoutes } from "./routes/health.js";
 import { institutionRoutes } from "./routes/institution.js";
+import { lessonRoutes } from "./routes/lessons.js";
 import { omrScanRoutes } from "./routes/omrScans.js";
 import { resultRoutes } from "./routes/results.js";
 import { studentRoutes } from "./routes/students.js";
@@ -90,6 +91,7 @@ export async function buildServer(): Promise<FastifyInstance> {
   await app.register(omrScanRoutes);
   await app.register(resultRoutes);
   await app.register(auditLogRoutes);
+  await app.register(lessonRoutes);
 
   return app;
 }

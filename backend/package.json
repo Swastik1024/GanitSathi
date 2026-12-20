@@ -18,7 +18,8 @@
     "test:cross-tenant": "tsx scripts/test-cross-tenant.ts",
     "test:exams": "tsx scripts/test-exams-security.ts",
     "test:omr": "tsx scripts/test-omr-backend.ts",
-    "test:results": "tsx scripts/test-results-security.ts"
+    "test:results": "tsx scripts/test-results-security.ts",
+    "test:lessons": "tsx scripts/test-lessons-security.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

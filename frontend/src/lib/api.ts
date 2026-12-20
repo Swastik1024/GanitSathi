@@ -163,6 +163,58 @@ export interface ExamAnalyticsResponse {
   }>;
 }
 
+export interface CurriculumChapter {
+  id: string;
+  standardNumber: number;
+  part: string;
+  chapterNumber: number;
+  name: string;
+}
+
+export interface LessonItem {
+  id: string;
+  title: string;
+  summary: string | null;
+  standardNumber: number;
+  language: string;
+  videoUrl: string;
+  thumbnailUrl: string | null;
+  durationSeconds: number;
+  isTeacherVerified: boolean;
+  verifiedAt: string | null;
+  chapter: {
+    id: string;
+    name: string;
+    part: string;
+    chapterNumber: number;
+  } | null;
+}
+
+export interface DisplayPairingResponse {
+  pairingId: string;
+  scope: "READ_ONLY_LESSON_MEDIA";
+  displayUrl: string;
+  qrDataUrl: string;
+  expiresAt: string;
+  ttlMinutes: number;
+}
+
+export interface PublicDisplayLessonResponse {
+  scope: "READ_ONLY_LESSON_MEDIA";
+  expiresAt: string;
+  lesson: {
+    title: string;
+    summary: string | null;
+    language: string;
+    standardNumber: number;
+    chapterName: string | null;
+    chapterPart: string | null;
+    videoUrl: string;
+    thumbnailUrl: string | null;
+    durationSeconds: number;
+  };
+}
+
 export async function apiUploadFile<T>(path: string, file: File): Promise<T> {
   const form = new FormData();
   form.append("file", file);

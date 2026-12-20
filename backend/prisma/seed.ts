@@ -372,6 +372,76 @@ async function main(): Promise<void> {
     });
   }
 
+  // 7. Sample English Teacher-Verified Maths Lessons (Std 10)
+  const facultyUser = await prisma.user.findUnique({ where: { email: "faculty@pccoepilot.local" } });
+  const linearEqChapter = await prisma.chapter.findFirst({
+    where: { subjectId: subject.id, standardNumber: 10, name: "Linear Equations in Two Variables" },
+  });
+  const quadraticChapter = await prisma.chapter.findFirst({
+    where: { subjectId: subject.id, standardNumber: 10, name: "Quadratic Equations" },
+  });
+  const pythagorasChapter = await prisma.chapter.findFirst({
+    where: { subjectId: subject.id, standardNumber: 10, name: "Pythagoras Theorem" },
+  });
+
+  if (facultyUser) {
+    const lessonSeeds = [
+      {
+        title: "Solving Linear Equations by Elimination",
+        summary: "Step-by-step English walkthrough of simultaneous linear equations in two variables.",
+        chapterId: linearEqChapter?.id ?? null,
+        standardNumber: 10,
+        videoUrl: "https://example.org/ganitsathi/std10-linear-equations.mp4",
+        thumbnailUrl: "/images/lesson-1.png",
+        durationSeconds: 540,
+      },
+      {
+        title: "Quadratic Formula & Discriminant Basics",
+        summary: "Understanding roots of quadratic equations using the formula method (Maharashtra Board).",
+        chapterId: quadraticChapter?.id ?? null,
+        standardNumber: 10,
+        videoUrl: "https://example.org/ganitsathi/std10-quadratic-formula.mp4",
+        thumbnailUrl: "/images/lesson-2.png",
+        durationSeconds: 615,
+      },
+      {
+        title: "Pythagoras Theorem Proof & Applications",
+        summary: "Visual geometric proof and worked numerical examples for right-angled triangles.",
+        chapterId: pythagorasChapter?.id ?? null,
+        standardNumber: 10,
+        videoUrl: "https://example.org/ganitsathi/std10-pythagoras.mp4",
+        thumbnailUrl: "/images/lesson-3.png",
+        durationSeconds: 480,
+      },
+    ];
+
+    for (const item of lessonSeeds) {
+      const existingLesson = await prisma.lesson.findFirst({
+        where: { institutionId: institution.id, title: item.title },
+      });
+      if (!existingLesson) {
+        await prisma.lesson.create({
+          data: {
+            institutionId: institution.id,
+            chapterId: item.chapterId,
+            standardNumber: item.standardNumber,
+            title: item.title,
+            summary: item.summary,
+            language: "ENGLISH",
+            videoUrl: item.videoUrl,
+            thumbnailUrl: item.thumbnailUrl,
+            durationSeconds: item.durationSeconds,
+            isTeacherVerified: true,
+            verifiedBy: facultyUser.id,
+            verifiedAt: new Date(),
+            status: RecordStatus.ACTIVE,
+            createdBy: facultyUser.id,
+          },
+        });
+      }
+    }
+  }
+
   console.log(
     `Seed complete: institution=${institution.institutionCode}, academicYear=${academicYear.label}, class=Std ${classSection.standardNumber}-${classSection.division}, students=${sampleStudents.length}, chapters=${chapters.length}`,
   );
