@@ -81,12 +81,24 @@ export default function ClassroomDisplayPage() {
 
       <section className="flex-1 flex flex-col items-center justify-center p-6 lg:p-10">
         <video
+          key={data.lesson.videoUrl}
           controls
           autoPlay
+          playsInline
+          preload="metadata"
           poster={data.lesson.thumbnailUrl ?? undefined}
-          src={data.lesson.videoUrl}
           className="w-full max-w-6xl aspect-video rounded-2xl border border-slate-800 bg-black shadow-2xl"
-        />
+        >
+          <source
+            src={
+              data.lesson.videoUrl.startsWith("https://example.org/ganitsathi/")
+                ? `/videos/${data.lesson.videoUrl.slice("https://example.org/ganitsathi/".length)}`
+                : data.lesson.videoUrl
+            }
+            type="video/mp4"
+          />
+          Your browser does not support HTML5 MP4 video playback.
+        </video>
         {data.lesson.summary && (
           <p className="mt-5 max-w-3xl text-center text-sm text-slate-300">{data.lesson.summary}</p>
         )}

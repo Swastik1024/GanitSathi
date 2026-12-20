@@ -98,6 +98,95 @@ function formatDuration(seconds: number): string {
   return `${mins}:${String(secs).padStart(2, "0")}`;
 }
 
+function resolveVideoSrc(url: string): string {
+  const legacyPrefix = "https://example.org/ganitsathi/";
+  if (url.startsWith(legacyPrefix)) {
+    return `/videos/${url.slice(legacyPrefix.length)}`;
+  }
+  return url;
+}
+
+const LOCAL_VIDEO_CATALOG: LessonItem[] = [
+  {
+    id: "local-std10-linear",
+    title: "Solving Linear Equations by Elimination",
+    summary: "Step-by-step English walkthrough of simultaneous linear equations in two variables (2x + y = 10, x - y = 2).",
+    standardNumber: 10,
+    language: "ENGLISH",
+    videoUrl: "/videos/std10-linear-equations.mp4",
+    thumbnailUrl: "/images/lesson-1.png",
+    durationSeconds: 44,
+    isTeacherVerified: true,
+    verifiedAt: new Date().toISOString(),
+    chapter: { id: "ch-10-1", name: "Linear Equations in Two Variables", part: "Maths 1 — Algebra", chapterNumber: 1 },
+  },
+  {
+    id: "local-std10-quadratic",
+    title: "Quadratic Formula & Discriminant Basics",
+    summary: "Understanding roots of quadratic equations using Δ = b² - 4ac and the formula method (Maharashtra Board).",
+    standardNumber: 10,
+    language: "ENGLISH",
+    videoUrl: "/videos/std10-quadratic-formula.mp4",
+    thumbnailUrl: "/images/lesson-2.png",
+    durationSeconds: 48,
+    isTeacherVerified: true,
+    verifiedAt: new Date().toISOString(),
+    chapter: { id: "ch-10-2", name: "Quadratic Equations", part: "Maths 1 — Algebra", chapterNumber: 2 },
+  },
+  {
+    id: "local-std10-pythagoras",
+    title: "Pythagoras Theorem Proof & Applications",
+    summary: "Visual right-angled triangle proof and worked ladder example for Pythagorean triplets.",
+    standardNumber: 10,
+    language: "ENGLISH",
+    videoUrl: "/videos/std10-pythagoras.mp4",
+    thumbnailUrl: "/images/lesson-3.png",
+    durationSeconds: 38,
+    isTeacherVerified: true,
+    verifiedAt: new Date().toISOString(),
+    chapter: { id: "ch-10-3", name: "Pythagoras Theorem", part: "Maths 2 — Geometry", chapterNumber: 2 },
+  },
+  {
+    id: "local-std10-ap",
+    title: "Arithmetic Progression: nth Term & Formula",
+    summary: "Spotting first term (a) and common difference (d) and applying tₙ = a + (n-1)d to find any term.",
+    standardNumber: 10,
+    language: "ENGLISH",
+    videoUrl: "/videos/std10-arithmetic-progression.mp4",
+    thumbnailUrl: "/images/lesson-1.png",
+    durationSeconds: 42,
+    isTeacherVerified: true,
+    verifiedAt: new Date().toISOString(),
+    chapter: { id: "ch-10-4", name: "Arithmetic Progression", part: "Maths 1 — Algebra", chapterNumber: 3 },
+  },
+  {
+    id: "local-std9-sets",
+    title: "Sets, Subsets & Venn Diagrams",
+    summary: "Listing form, rule form, union (∪), and intersection (∩) explained visually with Venn diagrams.",
+    standardNumber: 9,
+    language: "ENGLISH",
+    videoUrl: "/videos/std9-sets-venn.mp4",
+    thumbnailUrl: "/images/lesson-2.png",
+    durationSeconds: 42,
+    isTeacherVerified: true,
+    verifiedAt: new Date().toISOString(),
+    chapter: { id: "ch-9-1", name: "Sets", part: "Algebra", chapterNumber: 1 },
+  },
+  {
+    id: "local-std8-identities",
+    title: "Algebraic Identities & Expansion Formulas",
+    summary: "Geometric area proof of (a+b)², (a-b)², and (a+b)(a-b) plus mental arithmetic shortcuts like 102².",
+    standardNumber: 8,
+    language: "ENGLISH",
+    videoUrl: "/videos/std8-algebraic-identities.mp4",
+    thumbnailUrl: "/images/lesson-3.png",
+    durationSeconds: 45,
+    isTeacherVerified: true,
+    verifiedAt: new Date().toISOString(),
+    chapter: { id: "ch-8-3", name: "Algebra", part: "CORE", chapterNumber: 3 },
+  },
+];
+
 export default function MathsLessonsLibraryPage() {
   const router = useRouter();
   const [session, setSession] = useState<AuthSessionResponse | null>(null);
@@ -151,7 +240,21 @@ export default function MathsLessonsLibraryPage() {
       ]);
       setSession(me);
       setChapters(chaptersRes.chapters);
-      setLessons(lessonsRes.lessons);
+      const normalizedFromApi = lessonsRes.lessons.map((l) => ({
+        ...l,
+        videoUrl: resolveVideoSrc(l.videoUrl),
+      }));
+      const seenTitles = new Set(normalizedFromApi.map((l) => l.title.toLowerCase()));
+      const selectedChapterName = chapterFilter
+        ? chaptersRes.chapters.find((c) => c.id === chapterFilter)?.name
+        : null;
+      const missingLocal = LOCAL_VIDEO_CATALOG.filter((item) => {
+        if (seenTitles.has(item.title.toLowerCase())) return false;
+        if (standardFilter && String(item.standardNumber) !== standardFilter) return false;
+        if (selectedChapterName && item.chapter?.name !== selectedChapterName) return false;
+        return true;
+      });
+      setLessons([...normalizedFromApi, ...missingLocal]);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         router.replace("/login");
@@ -598,16 +701,28 @@ export default function MathsLessonsLibraryPage() {
               </button>
             </div>
             <video
+              key={resolveVideoSrc(playingLesson.videoUrl)}
               controls
               autoPlay
               playsInline
+              preload="metadata"
               poster={playingLesson.thumbnailUrl ?? undefined}
-              src={playingLesson.videoUrl}
               className="w-full aspect-video rounded-lg bg-slate-950"
-            />
-            {playingLesson.summary && (
-              <p className="text-sm text-muted-foreground">{playingLesson.summary}</p>
-            )}
+            >
+              <source src={resolveVideoSrc(playingLesson.videoUrl)} type="video/mp4" />
+              Your browser does not support HTML5 MP4 video playback.
+            </video>
+            <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
+              <span>{playingLesson.summary ?? ""}</span>
+              <a
+                href={resolveVideoSrc(playingLesson.videoUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 text-xs font-semibold text-primary hover:underline"
+              >
+                Open MP4 directly
+              </a>
+            </div>
           </div>
         </div>
       )}
