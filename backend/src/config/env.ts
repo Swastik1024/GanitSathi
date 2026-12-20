@@ -17,6 +17,8 @@ const envSchema = z.object({
   COOKIE_DOMAIN: z.string().optional(),
   CORS_ORIGIN: z.string().url().default("http://localhost:3000"),
   QR_HMAC_SECRET: z.string().optional(),
+  OMR_SERVICE_URL: z.string().url().default("http://localhost:8000"),
+  UPLOAD_DIR: z.string().min(1).default("./uploads"),
 });
 
 export type Env = z.infer<typeof envSchema>;

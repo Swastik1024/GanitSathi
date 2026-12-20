@@ -1,15 +1,18 @@
 import cookie from "@fastify/cookie";
 import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
+import multipart from "@fastify/multipart";
 import rateLimit from "@fastify/rate-limit";
 import Fastify, { type FastifyInstance } from "fastify";
 import { ZodError } from "zod";
 import { env } from "./config/env.js";
+import { MAX_SCAN_UPLOAD_BYTES } from "./lib/storage.js";
 import { authRoutes } from "./routes/auth.js";
 import { classSectionRoutes } from "./routes/classSections.js";
 import { examRoutes } from "./routes/exams.js";
 import { healthRoutes } from "./routes/health.js";
 import { institutionRoutes } from "./routes/institution.js";
+import { omrScanRoutes } from "./routes/omrScans.js";
 import { studentRoutes } from "./routes/students.js";
 
 export async function buildServer(): Promise<FastifyInstance> {
@@ -36,6 +39,13 @@ export async function buildServer(): Promise<FastifyInstance> {
   });
 
   await app.register(cookie);
+
+  await app.register(multipart, {
+    limits: {
+      fileSize: MAX_SCAN_UPLOAD_BYTES,
+      files: 1,
+    },
+  });
 
   await app.register(rateLimit, {
     global: false,
@@ -75,6 +85,7 @@ export async function buildServer(): Promise<FastifyInstance> {
   await app.register(classSectionRoutes);
   await app.register(studentRoutes);
   await app.register(examRoutes);
+  await app.register(omrScanRoutes);
 
   return app;
 }

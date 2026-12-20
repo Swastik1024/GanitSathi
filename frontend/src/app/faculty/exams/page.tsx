@@ -436,6 +436,14 @@ export default function FacultyExamsPage() {
               <FileCheck2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Exams &amp; OMR</span>
             </button>
+            <button
+              type="button"
+              onClick={() => router.push("/faculty/omr-review")}
+              className="w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-card hover:text-foreground"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Manual Review</span>
+            </button>
           </nav>
         </div>
 

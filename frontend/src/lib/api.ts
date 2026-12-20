@@ -67,6 +67,82 @@ export interface ExamSummary {
   generatedSheetCount?: number;
 }
 
+export interface OmrScanListItem {
+  id: string;
+  sheetSerial: string | null;
+  detectedOmrCode: string | null;
+  matchedEnrollmentId: string | null;
+  reviewReason: string | null;
+  status: "QUEUED" | "PROCESSING" | "MANUAL_REVIEW" | "RESCAN_REQUIRED" | "APPROVED" | "REJECTED";
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface OmrScanAnswerItem {
+  id: string;
+  questionNumber: number;
+  detectedOption: string | null;
+  state: "SINGLE_MARK" | "BLANK" | "MULTIPLE_MARK" | "AMBIGUOUS";
+  confidenceScore: number;
+}
+
+export interface OmrClassStudent {
+  enrollmentId: string;
+  studentName: string;
+  rollNumber: string;
+  omrCode: string;
+}
+
+export interface OmrScanDetail {
+  id: string;
+  examId: string;
+  sheetSerial: string | null;
+  detectedOmrCode: string | null;
+  matchedEnrollmentId: string | null;
+  matchedStudent: OmrClassStudent | null;
+  reviewReason: string | null;
+  status: "QUEUED" | "PROCESSING" | "MANUAL_REVIEW" | "RESCAN_REQUIRED" | "APPROVED" | "REJECTED";
+  overlaySignedUrl: string | null;
+  exam: {
+    id: string;
+    examCode: string;
+    name: string;
+    totalQuestions: number;
+    totalMarks: number;
+    standardNumber: number;
+    division: string;
+  };
+  answers: OmrScanAnswerItem[];
+  classStudents: OmrClassStudent[];
+}
+
+export async function apiUploadFile<T>(path: string, file: File): Promise<T> {
+  const form = new FormData();
+  form.append("file", file);
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: "POST",
+    body: form,
+    credentials: "include",
+    cache: "no-store",
+  });
+
+  const contentType = response.headers.get("content-type") ?? "";
+  const data = contentType.includes("application/json")
+    ? ((await response.json()) as Record<string, unknown>)
+    : null;
+
+  if (!response.ok) {
+    const message =
+      data && typeof data.error === "string"
+        ? data.error
+        : `Upload failed with status ${response.status}`;
+    throw new ApiError(message, response.status);
+  }
+
+  return data as T;
+}
+
 export async function apiDownloadPdf(path: string, fallbackFilename: string): Promise<void> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method: "GET",

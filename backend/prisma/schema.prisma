@@ -214,14 +214,19 @@ model OmrScan {
   sheetSerial         String?
   uploadedBy          String     @db.Uuid
   fileUri             String
+  overlayUri          String?
   detectedOmrCode     String?    @db.VarChar(20)
   matchedEnrollmentId String?    @db.Uuid
   reviewReason        String?
   status              ScanStatus @default(QUEUED)
   createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @default(now()) @updatedAt
 
   exam    Examination     @relation(fields: [examId], references: [id])
   answers OmrScanAnswer[]
+
+  @@index([examId])
+  @@index([sheetSerial])
 }
 
 model OmrScanAnswer {
